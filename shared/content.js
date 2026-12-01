@@ -8,7 +8,7 @@ window.SITE = {
     bio: 'I love finding elegant solutions to complicated problems. Each project here was chosen to answer one question about what a person can now do with AI agents.',
     belief: {
       h: 'What I believe',
-      lead: 'Progress comes from connecting fields that rarely talk to each other. Taking an idea proven in one place and applying it where no one has tried it is how I think about intelligence, and about arbitrage.',
+      lead: 'The frontiers of thinking are found in the gaps between fields. Finding and implementing those gaps through AI empowered research is the future of business.',
       p: 'AI lets one person make those connections quickly: read across many disciplines, link them and have a working prototype in days. Knowing which connections matter, what counts as evidence and when to stop is still up to the person.',
       nextH: 'Where I want to go next',
       next: 'Language models learn the world from text written about it. I want to work on giving them physical models they can build, train and query, such as physics-informed neural networks, so their reasoning is anchored in the mathematics that governs a system and not only in descriptions of it.'

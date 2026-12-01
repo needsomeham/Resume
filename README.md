@@ -2,7 +2,7 @@
 
 **Data Scientist · Mechanical Engineer · Agentic Developer**
 
-> Progress comes from connecting fields that rarely talk to each other. Taking an idea proven in one place and applying it where no one has tried it is how I think about intelligence, and about arbitrage. AI lets one person make those connections quickly. Knowing which ones matter is still the person's job.
+> The frontiers of thinking are found in the gaps between fields. Finding and implementing those gaps through AI empowered research is the future of business. Teaching LLMs to utilize physics informed networks is the future of AI.
 
 **[Portfolio site](https://needsomeham.github.io/Resume/)** &nbsp;·&nbsp; **[Request my resume](https://needsomeham.github.io/Resume/)** &nbsp;·&nbsp; **[Lost Mountain Engraving](https://lostmountainengraving.com)**
 
