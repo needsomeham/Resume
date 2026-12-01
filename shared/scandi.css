@@ -1,0 +1,65 @@
+/* Scandinavian minimalism skin: warm neutral paper, thin soft borders, light type, wood and sage tones.
+   Same class and token names as glass.css so every layout works with either skin. */
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap');
+
+:root {
+  --scene-base: #f5f0eb;
+  --accent: #5a7a6b;                 /* sage */
+  --accent-tint: rgba(90, 122, 107, .10);
+  --text: #3d3d3d;
+  --text-2: #5e5852;
+  --text-3: #a89279;
+  --glass-1: rgba(255, 255, 255, .60);
+  --glass-2: rgba(255, 255, 255, .80);
+  --btn-bg: transparent;
+  --btn-line: #d4cdc5;
+  --sheet-bg: #f5f0eb;
+  --line: rgba(212, 205, 197, .70);
+  --line-hi: #c3b9ad;
+  --r-lg: 2px;
+  --r-md: 2px;
+  --w-big: 300;
+  --ease: ease;
+  --sh-sm: 0 1px 2px rgba(61, 61, 61, .05);
+  --sh-md: 0 4px 6px -1px rgba(61, 61, 61, .07), 0 2px 4px -2px rgba(61, 61, 61, .05);
+  --sh-lg: 0 10px 15px -3px rgba(61, 61, 61, .08), 0 4px 6px -4px rgba(61, 61, 61, .05);
+  --sh-hover: var(--sh-md);
+  --sh-focus: 0 0 0 2px rgba(90, 122, 107, .30);
+}
+/* accent variants: <html data-scene="wood"> or "fjord" */
+[data-scene="wood"]  { --accent: #9a7453; --accent-tint: rgba(201, 168, 140, .16); --sh-focus: 0 0 0 2px rgba(154, 116, 83, .30); }
+[data-scene="fjord"] { --accent: #557f99; --accent-tint: rgba(123, 160, 184, .14); --sh-focus: 0 0 0 2px rgba(85, 127, 153, .30); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--scene-base); }
+body { margin: 0; min-height: 100vh; color: var(--text-2); background: var(--scene-base); font: 300 16px/1.7 'Jost', system-ui, sans-serif; }
+h1, h2, h3, h4 { margin: 0; color: var(--text); font-weight: 300; letter-spacing: .03em; }
+b, strong { font-weight: 400; color: var(--text); }
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+.muted { color: var(--text-3); }
+.mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 300; color: var(--text); }
+.eyebrow { font-size: 11px; font-weight: 400; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+
+/* card */
+.glass { background: var(--glass-1); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--sh-sm); transition: background-color .5s, border-color .5s, box-shadow .5s; }
+a.glass, button.glass { cursor: pointer; }
+a.glass:hover, button.glass:hover { background: var(--glass-2); border-color: var(--line-hi); box-shadow: var(--sh-md); }
+
+/* button / clickable row */
+.glass-btn {
+  display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
+  padding: 11px 18px; color: var(--text); font: inherit; font-weight: 400; letter-spacing: .03em;
+  background: var(--btn-bg); border: 1px solid var(--btn-line); border-radius: var(--r-md);
+  transition: background-color .3s, border-color .3s, box-shadow .3s;
+}
+.glass-btn:hover { background: var(--glass-2); border-color: var(--line-hi); box-shadow: var(--sh-sm); }
+.glass-btn:active, a.glass:active { transform: scale(.98); }
+.glass-btn:focus-visible, a.glass:focus-visible, button:focus-visible, a:focus-visible { outline: none; box-shadow: var(--sh-focus); }
+.glass-btn[aria-selected="true"], .glass-btn.is-active { background: var(--accent-tint); border-color: var(--accent); }
+
+/* tag */
+.pill { display: inline-block; padding: 3px 10px; border-radius: 2px; font-size: 12.5px; letter-spacing: .04em; color: var(--text); background: var(--accent-tint); }
+.avatar { border-radius: 2px; object-fit: cover; object-position: 42% 18%; box-shadow: var(--sh-md); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
