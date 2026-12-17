@@ -139,19 +139,19 @@ window.SITE = {
     },
     {
       id: 'graph', title: 'Knowledge Graph', kind: 'Agentic coding', year: '2026',
-      tagline: 'Can frontier models write engineering-level reports with citations? A citation-verified graph of STEM mathematics, and a team of agents writing from it, built to find out.',
+      tagline: 'Can frontier models write engineering-level reports with citations? A citation-verified graph of mathematics and engineering, and a team of agents writing from it, built to find out.',
       theme: 'A question, tested',
       shows: 'Can frontier models write engineering-level reports with citations an engineer can check? So far: yes to a report whose every claim can be traced and every number rerun, not yet to one an engineer has signed.',
       stats: [
-        { n: 'Traceable', l: 'every method tied to a source, every worked number recomputed' },
-        { n: '0 unsupported', l: 'citations left standing after the audit' },
-        { n: 'Measured first', l: 'a controlled evaluation ran before the vault was scaled' },
-        { n: 'Paused', l: 'math core built; document intake not yet exercised' }
+        { n: '2,000+ notes', l: 'across math and engineering, verified by a second agent' },
+        { n: '1,600+ scripts', l: 'recompute the formulas and worked numbers' },
+        { n: '9 of 12', l: 'planted errors caught when the checker itself was tested' },
+        { n: '0 signed', l: 'no engineer has reviewed a report yet' }
       ],
       overview: [
         { h: 'The problem', p: 'An engineer cannot sign off on a document whose assumptions, methods and citations cannot be traced.' },
-        { h: 'Results', p: '547 citations checked, 100 corrected, none left unsupported. A sensor-calibration design document had 13 of 13 computed outputs reproduced; an AI checker passed it conditional on three fixes, and no engineer has reviewed it yet.' },
-        { h: 'What I learned', p: 'In a controlled eval the graph bought traceability, not correctness. Measuring that before scaling kept me from building on an assumption.' }
+        { h: 'Results', p: 'The graph grew from a mathematics core into six areas of engineering. Agents wrote four trial design documents from it, and a second agent recalculated each one. The main numbers agreed, every document came back with corrections, and no engineer has reviewed one yet.' },
+        { h: 'What I learned', p: 'In a controlled eval the graph bought traceability, not correctness. Testing the checker mattered as much: it caught 9 of 12 planted errors and missed both dropped conditions, so checkers now read the whole passage around every citation.' }
       ],
       architecture: {
         caption: 'Roles around a typed graph',

@@ -2,11 +2,21 @@
 
 **Why this project is here.** It tests one question: can a frontier model write a report that an engineer could review, with sources behind every claim? My answer so far is yes for a report whose every claim can be traced and every number rerun, and not yet for one an engineer has signed. The model already had the mathematics. What the graph adds is the trail a reviewer needs.
 
-I built a Markdown knowledge graph of applied mathematics so a technical document can trace each load-bearing statement to a source and each worked example to a script. The method is a typed graph with byte budgets, a ticket protocol in which a different agent verifies what the first wrote, and a deterministic linter. Five note types (hub, concept, method, playbook, source) are joined by three edge types, and a 908-line linter (`tools/kg.py`) enforces edges, budgets and citation format. Every claim carries `[@citekey, locator]`, and every worked example is recomputed by a script.
+I built a Markdown knowledge graph of mathematics and engineering so a technical document can trace each load-bearing statement to a source and each worked example to a script. The method is a typed graph with byte budgets, a ticket protocol in which a different agent verifies what the first wrote, and a deterministic linter. Five note types (hub, concept, method, playbook, source) are joined by three edge types, and a linter (`tools/kg.py`) enforces edges, budgets and citation format. Every claim carries `[@citekey, locator]`, and every worked example is recomputed by a script.
 
-What exists: 599 notes in the math tree (527 verified, 10 draft, 30 stub, 32 deprecated) plus 598 source notes; 449 check scripts; one example design document; and a pilot evaluation (20 questions, 86 grading points). It found that the graph bought traceability, not correctness: a no-graph baseline scored 81 of 86 and the best graph arm 85, within grader noise. Of 301 sampled citations 293 were supported by the vault note, which is not the same as support from the primary source. In one verification round 11 of 77 citations (14%) were only partly supported.
+**Status, 2026-12-16.** The graph holds 2,078 verified notes: 1,785 across 30 areas of mathematics and 293 across six areas of engineering (solid mechanics, structural dynamics, fatigue and fracture, heat transfer, fluids and CFD, structural optimization), plus about 2,100 source notes and 1,672 check scripts. A formal-proof area is checked in Lean 4. Figures in the sections below that differ describe the first build, up to 2026-11-29.
 
-What does not exist: a PDF intake route that has run (the code is written), engineer review of any design document, or a measured correctness gain. The one design document passed an AI checker of the same model family, conditional on three must-fix items; the committed copy predates the fixes. The graph is not public, and the project is paused.
+Since that build, agents wrote four more trial design documents (a bracket under random vibration, a fatigue-critical fitting, a spacecraft electronics box, a water feed line with valve surge). A separate agent recalculated each one independently. The main numbers agreed, there were no critical findings, and each came back with at least one major correction. All four used stand-in data.
+
+I also tested the checkers. On 16 notes holding 12 planted errors, the strongest model caught 9 with no false alarms and missed both dropped conditions. Audits of notes that had already passed found the same weakness: 13 errors of substance in 8 measurement-uncertainty notes, every one a missed scope condition or an uncited line. Checkers now read the paragraph before and after each cited passage.
+
+A proposed extra step, an agent that gathers notes for the writer, had to win 5 of 7 held-out cases to become the default. It won 2, both on questions that cross fields, and tied 5. It is used only for that kind of question.
+
+The graph now feeds a research project on how far agents can build and improve physics-informed models, and how to trust the results. The literature survey is done and a trust protocol is drafted. No experiment has run.
+
+The pilot evaluation (20 questions, 86 grading points) found that the graph bought traceability, not correctness: a no-graph baseline scored 81 of 86 and the best graph arm 85, within grader noise. Of 301 sampled citations 293 were supported by the vault note, which is not the same as support from the primary source. In one verification round 11 of 77 citations (14%) were only partly supported.
+
+What does not exist: engineer review of any design document, or a measured correctness gain. Checkers are AI agents of the same model family as the writers. The sample design document published here passed its checker conditional on three must-fix items; the committed copy predates the fixes. The graph is not public.
 
 ## Architecture
 
@@ -22,7 +32,7 @@ What does not exist: a PDF intake route that has run (the code is written), engi
 | Verifier | Re-checks a Worker's ticket and sets `status: verified`. Never the author, never the author's handle, never a lower model tier | An agent under `docs/rules/verifier.md` | Same manifest | Verdict and verification stamp |
 | Orchestrator | Owns `main`, generated files, the lock and ticket moves. Never rewrites history, force-pushes or skips hooks | `tools/work.py`, `tools/checkpoint.py` | Tickets | Lint-clean commits |
 | Extract checker | Tests that each quoted extract occurs in the saved page text. Never judges whether a quote supports a claim | Python, `tools/extract_check.py` (66 lines) | A TSV of quotes | Pass or fail per row |
-| PDF route | Written, never run: URL to sanitized PDF to Markdown, in a no-network container with a malware scan | `tools/acquire/`, `tools/pdf_to_md/` | A URL | Files under `ingest/` |
+| PDF route | In use since December 2026: URL to sanitized PDF to Markdown, in a no-network container with a malware scan | `tools/acquire/`, `tools/pdf_to_md/` | A URL | Files under `ingest/` |
 
 The operator (me) approves skeletons, rule changes and research spend.
 
@@ -154,9 +164,8 @@ The task: calibrate a gas-sensor model with near-collinear predictors, on synthe
 
 ### Known defects and gaps
 
-- The PDF route has never run end to end; its intake and converted folders are empty.
-- Calculus and optimization are partly drafted; 10 draft and 30 stub notes remain; the build was paused on 2026-11-29.
-- All 598 source notes are `status: draft`: sources have no verification state. Most carry `usage: unknown`.
+- PDF conversion is lossy: some sources convert at low fidelity, and scanned ones can lose their numbers.
+- Nearly all source notes are `status: draft`: sources have no routine verification step. Most carry `usage: unknown`.
 - No engineer has reviewed any design document.
 - Two eval reference values are machine-dependent. At grading time one method card contradicted its own body on singular input; the card has since been reconciled.
 
@@ -355,12 +364,11 @@ def in_manifest(path: str, manifest: list[str]) -> bool:
 
 ## Limitations
 
-- Mathematics only; nothing outside the math tree has been built or tested.
-- The PDF intake route is written but has never run.
-- There is a single example design document, reviewed only by an AI checker of the same model family. No engineer has reviewed it, and the committed copy is the version before the three must-fix items were applied.
+- Mathematics and six areas of engineering only; physics and other fields are not built.
+- The four newer trial documents used stand-in data and are not published here.
+- One design document is published here, reviewed only by an AI checker of the same model family. No engineer has reviewed it, and the committed copy is the version before the three must-fix items were applied.
 - Citation checks verify quotes against saved page extracts, and the sampled eval verified citations against vault notes. Neither verifies against the primary source.
 - Most source notes have unknown reuse rights, which is why the vault is not published.
 - The eval used one grader model, one run per arm, and a grader that was not blinded.
 - On questions a frontier model already handles, the graph did not improve correctness.
-- The project is paused, so the 10 draft and 30 stub math notes, and the unwritten parts of the calculus area, are unfinished.
 - The pilot slice is one area, linear systems and least squares, which a frontier model already knows well, so the ceiling effect limits what the eval could show.
