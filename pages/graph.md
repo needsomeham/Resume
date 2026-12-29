@@ -2,21 +2,32 @@
 
 **Why this project is here.** It tests one question: can a frontier model write a report that an engineer could review, with sources behind every claim? My answer so far is yes for a report whose every claim can be traced and every number rerun, and not yet for one an engineer has signed. The model already had the mathematics. What the graph adds is the trail a reviewer needs.
 
-I built a Markdown knowledge graph of mathematics and engineering so a technical document can trace each load-bearing statement to a source and each worked example to a script. The method is a typed graph with byte budgets, a ticket protocol in which a different agent verifies what the first wrote, and a deterministic linter. Five note types (hub, concept, method, playbook, source) are joined by three edge types, and a linter (`tools/kg.py`) enforces edges, budgets and citation format. Every claim carries `[@citekey, locator]`, and every worked example is recomputed by a script.
+I built a Markdown knowledge graph of mathematics, science and engineering so a technical document can trace each load-bearing statement to a source and each worked example to a script. The method is a typed graph with byte budgets, a ticket protocol in which a different agent verifies what the first wrote, and a deterministic linter. Five note types (hub, concept, method, playbook, source) are joined by four edge types, and a linter (`tools/kg.py`) enforces edges, budgets and citation format. Every claim carries `[@citekey, locator]`, and every worked example is recomputed by a script.
 
-**Status, 2026-12-16.** The graph holds 2,078 verified notes: 1,785 across 30 areas of mathematics and 293 across six areas of engineering (solid mechanics, structural dynamics, fatigue and fracture, heat transfer, fluids and CFD, structural optimization), plus about 2,100 source notes and 1,672 check scripts. A formal-proof area is checked in Lean 4. Figures in the sections below that differ describe the first build, up to 2026-11-29.
+**Status, 2026-12-27.** The graph holds 3,128 verified notes, not counting its index pages: 1,857 across 37 areas of mathematics, 711 across 44 areas of engineering, 434 across 18 areas of physics, and 126 in computing, chemistry and life sciences. About 6,300 source notes and 2,976 check scripts stand behind them. A formal-proof area is checked in Lean 4. Figures in the sections below that differ describe the first build, up to 2026-11-29.
 
 Since that build, agents wrote four more trial design documents (a bracket under random vibration, a fatigue-critical fitting, a spacecraft electronics box, a water feed line with valve surge). A separate agent recalculated each one independently. The main numbers agreed, there were no critical findings, and each came back with at least one major correction. All four used stand-in data.
 
 I also tested the checkers. On 16 notes holding 12 planted errors, the strongest model caught 9 with no false alarms and missed both dropped conditions. Audits of notes that had already passed found the same weakness: 13 errors of substance in 8 measurement-uncertainty notes, every one a missed scope condition or an uncited line. Checkers now read the paragraph before and after each cited passage.
 
+One check also proved too few where a wrong number could hurt someone. In the December 26 round, a second independent check of the sets with design numbers still found 4 to 9 errors on the unsafe side in each, several of them in the first checker's own rewrites. Notes a designer or pilot could act on now get both checks.
+
 A proposed extra step, an agent that gathers notes for the writer, had to win 5 of 7 held-out cases to become the default. It won 2, both on questions that cross fields, and tied 5. It is used only for that kind of question.
 
-The graph now feeds a research project on how far agents can build and improve physics-informed models, and how to trust the results. The literature survey is done and a trust protocol is drafted. No experiment has run.
+The graph now feeds a research project on how far agents can build and improve physics-informed models, and how to trust the results. The literature survey is done, a trust protocol is drafted, and the first experiments have run. The task was to recover the governing equations of a dynamical system from data, scored against a hidden answer by a locked script.
+
+| Experiment | Paired tasks | Result |
+|---|---|---|
+| Graph offered or not | 20 | No claim. The agents never opened the graph, so this tested the offer and not the graph |
+| Graph reading required or not | 30 | No effect detected: mean score difference -0.004 (95% interval -0.25 to 0.24); failures 16 of 30 with the graph, 14 of 30 without |
+| Stronger model or weaker, no graph | 30 | Failures 1 of 30 against 14 of 30 |
+| The same comparison, repeated on new tasks | 20 | Failures 0 of 20 against 10 of 20, so the result held |
+
+The hypotheses and decision rules were written down before each run. In the third experiment the gain in mean score stayed below the size I had set in advance as mattering, so the claim is about failures only. All of it is exploratory: one kind of task, a protocol still in draft, and scoring agents from the same model family. Experiments are paused while I review the next plan, which asks whether agents claim improvements that are not real.
 
 The pilot evaluation (20 questions, 86 grading points) found that the graph bought traceability, not correctness: a no-graph baseline scored 81 of 86 and the best graph arm 85, within grader noise. Of 301 sampled citations 293 were supported by the vault note, which is not the same as support from the primary source. In one verification round 11 of 77 citations (14%) were only partly supported.
 
-What does not exist: engineer review of any design document, or a measured correctness gain. Checkers are AI agents of the same model family as the writers. The sample design document published here passed its checker conditional on three must-fix items; the committed copy predates the fixes. The graph is not public.
+What does not exist: engineer review of any design document, or a measured correctness gain from the graph. Checkers are AI agents of the same model family as the writers. The sample design document published here passed its checker conditional on three must-fix items; the committed copy predates the fixes. The graph is not public.
 
 ## Architecture
 
@@ -79,7 +90,7 @@ stateDiagram-v2
 - **Verification by a separate agent plus a script, never the writer.** Evidence: one verification round found 14% of citations only partly supported.
 - **Git only by the orchestrator, one ticket per commit.** Rejected for now: a branch per ticket, in favour of something simpler and resumable. A cost I saw: one session wrongly resumed three agents after a usage-limit stop; the rule that followed is to read the status section and `git log` first.
 - **Verbatim extracts kept out of the repository.** Rejected: committing page text, because most sources have unknown reuse rights.
-- **Model tiers by job.** The strongest tier verifies and handles judgment-heavy notes, a mid tier writes routine notes, the smallest does mechanical jobs; at most 3 agents run at once.
+- **Model tiers by job.** The strongest tier verifies and handles judgment-heavy notes, a mid tier writes routine notes, the smallest does mechanical jobs. That was the first build. Since mid-December the strongest tier does all writing and checking. The first build also ran at most 3 agents at once, a limit since lifted.
 
 ## Mechanics
 
@@ -87,14 +98,14 @@ stateDiagram-v2
 
 - **Constants.** Types: `hub, concept, method, playbook, source`. Statuses: `stub, draft, verified, deprecated`. Concept `kind`: `definition, theorem, model, principle`. Source `tier`: `T1` to `T4`. Required frontmatter on every note: `title, type, summary, status, created`.
 - **Conditional fields.** `verified` (date and verifier handle) is required when status is `verified`. Source notes require `tier`, `fetched`, and one of `url, identifier, doi, isbn`, and warn when `usage` (the licence or AI-use restriction) is missing. `deprecated` notes require `superseded_by`.
-- **Edges.** `requires`, `related` and `sources` are lists of quoted wikilinks, matched by `^\[\[([^\]\n]+)\]\]$`, so `"[[slug]]"`. Each must resolve by slug or case-insensitive alias. `sources` targets must be `type: source`. A note may not require itself, and `requires` plus `related` are each capped at 5 entries. The `requires` graph must be acyclic: `find_cycles` runs an iterative three-colour DFS and reports one cycle per back edge, rotated to start at its smallest slug, so output is deterministic. Acyclicity is the invariant that makes traversal terminate.
+- **Edges.** `requires`, `related`, `contrasts` and `sources` are lists of quoted wikilinks, `"[[slug]]"`, and any entry may carry a reason after a bar: `"[[slug]] | why"`. A `contrasts` entry must have one, and lint warns if the other note does not list it back. Each must resolve by slug or case-insensitive alias. `sources` targets must be `type: source`. A note may not require itself. `requires` is capped at 5 entries, `related` at 480 bytes, and all edge lines together at 1,024 bytes, which do not count against the size of the note. The `requires` graph must be acyclic: `find_cycles` runs an iterative three-colour DFS and reports one cycle per back edge, rotated to start at its smallest slug, so output is deterministic. Acyclicity is the invariant that makes traversal terminate.
 - **Slugs and aliases.** Slugs match `^[a-z0-9]+(?:-[a-z0-9]+)*$` and are globally unique. An alias may not collide with another slug or alias.
-- **Tree rules.** One hub per folder, named after the folder; a note named after its folder must be a hub; every folder up to `vault/index.md` needs a hub or it is unreachable. A hub's child list lives between `<!-- AUTO:START -->` and `<!-- AUTO:END -->` and is generated; a stale block warns, and errors under `--strict`. At most 30 children per hub. Sibling summaries with Jaccard word overlap of 0.85 or more warn.
+- **Tree rules.** One hub per folder, named after the folder; a note named after its folder must be a hub; every folder up to `vault/index.md` needs a hub or it is unreachable. A hub's child list lives between `<!-- AUTO:START -->` and `<!-- AUTO:END -->` and is generated; a stale block warns, and errors under `--strict`. The child list is cut to short summaries, then to bare names, until the hub fits its size limit; if bare names overflow, lint fails and the folder must be split. Sibling summaries with Jaccard word overlap of 0.85 or more warn.
 - **Required sections.** Method: Card, "Where it holds, where it breaks", Procedure, Cost and failure modes, Checks, Deeper, with Card first. Concepts and playbooks have their own lists. Stubs and deprecated notes are exempt.
 
 ### Tests
 
-`tests/test_kg.py` has 28 tests on a fake vault. They assert: cycles are found, broken and unquoted edges and broken body links are errors, each size budget, duplicate slugs and aliases, hub naming and the child cap, required sections and citations, `verified` requiring its field, truncation detection, `--paths` filtering, idempotent and sorted `build` output, `find` ranking, deprecation, and that the real repository lints clean. The project's status log records 28 passing. I did not re-run them for this page.
+`tests/test_kg.py` has 43 tests, most on a fake vault. Among other things they assert: cycles are found, broken and unquoted edges and broken body links are errors, each size budget, duplicate slugs and aliases, hub naming and how a full hub shortens its list, required sections and citations, `verified` requiring its field, truncation detection, `--paths` filtering, idempotent and sorted `build` output, `find` ranking, deprecation, and that the real repository lints clean. All 43 passed when run for this page on 2026-12-29.
 
 ### Size budgets
 
@@ -117,7 +128,7 @@ Errors: an empty file, a UTF-8 byte-order mark, NUL bytes, no trailing newline, 
 - **Extract file.** One row per citation, five tab-separated fields: `note-slug, citekey, locator, cached-file, verbatim quote`.
 - **`extract_check.py`.** Normalizes both sides (non-breaking space to space, curly quotes to ASCII, whitespace collapsed), rejects quotes shorter than 20 characters after normalization, and passes a row only if the quote is a substring of the saved page text. Exit status is 1 on any failure. A pass shows the quote is real and located. Whether it supports the claim is a judgment.
 - **Verifier order.** Lint; extract check; judge each extract against the statement and its conditions; live-fetch only for a missing page, an unsourced or lowest-tier-only claim, and two spot-checked sources per ticket; check that source identifiers resolve to the claimed work; recompute each example; check that `requires` is minimal; check statement labels (`convention, empirical, model, heuristic, standard, contested`). A substantive defect sends the note back to `draft`.
-- **Check scripts.** `checks/<slug>.py`: numpy and scipy only, fixed seeds, no network, one `PASS` or `FAIL` line per assertion and `ALL PASS` at the end. 449 scripts exist.
+- **Check scripts.** `checks/<slug>.py`: numpy and scipy only, fixed seeds, no network, one `PASS` or `FAIL` line per assertion and `ALL PASS` at the end. 2,976 scripts exist.
 - **Measured.** A gate round on the pilot slice: 547 citations checked, 100 corrected, 0 unsupported. Another round: 77 checked, 66 supported, 11 partly (14%), all fixed, 0 unsupported. A third: 75 checked, 4 partly (5.3%), fixed. The rate varies by round and I did not audit every round.
 
 ### Search and traversal ranking
@@ -364,11 +375,12 @@ def in_manifest(path: str, manifest: list[str]) -> bool:
 
 ## Limitations
 
-- Mathematics and six areas of engineering only; physics and other fields are not built.
+- Coverage is uneven. Mathematics is the deepest; computing, chemistry and life sciences are thin, and about half of the life-science notes are drafts waiting for my review.
+- The experiments cover one kind of task and are exploratory. They do not show how the graph affects other work.
 - The four newer trial documents used stand-in data and are not published here.
 - One design document is published here, reviewed only by an AI checker of the same model family. No engineer has reviewed it, and the committed copy is the version before the three must-fix items were applied.
 - Citation checks verify quotes against saved page extracts, and the sampled eval verified citations against vault notes. Neither verifies against the primary source.
 - Most source notes have unknown reuse rights, which is why the vault is not published.
 - The eval used one grader model, one run per arm, and a grader that was not blinded.
-- On questions a frontier model already handles, the graph did not improve correctness.
+- On questions a frontier model already handles, and on the equation-recovery task, the graph did not improve correctness.
 - The pilot slice is one area, linear systems and least squares, which a frontier model already knows well, so the ceiling effect limits what the eval could show.
