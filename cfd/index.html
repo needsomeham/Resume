@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFD worked example | Jacob Needham</title>
+<meta name="description" content="A fictional cooling problem solved by one AI agent and checked by another: the answer, what worked and what went wrong.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../project.css">
+<link rel="stylesheet" href="../nav.css">
+<link rel="stylesheet" href="cfd.css">
+</head>
+<body class="home cfd">
+<a class="skip" href="#main">Skip to content</a>
+<div class="sitebar"><a class="name" href="../index.html">Jacob Needham</a>
+  <nav class="sitenav" aria-label="Main">
+    <a href="../index.html#principles">Principles</a>
+    <details><summary>Projects</summary><ul>
+      <li class="over"><a href="../index.html#work">Projects at a glance</a></li>
+      <li><a href="../project.html#lme/overview" data-id="lme">Lost Mountain Engraving</a></li>
+      <li><a href="../project.html#iterum/overview" data-id="iterum">Iterum Capital</a></li>
+      <li><a href="../project.html#research/overview" data-id="research">Trading Research</a></li>
+      <li><a href="../project.html#graph/overview" data-id="graph">Knowledge Graph</a></li>
+      <li><a href="../project.html#homes/overview" data-id="homes">Home Pricing Engine</a></li>
+      <li><a href="../flight/index.html" data-id="flight">Flight lesson</a></li>
+      <li><a href="../cfd/index.html" data-id="cfd" aria-current="true">CFD worked example</a></li>
+      <li class="all"><a href="../index.html#technical">All technical pages</a></li>
+    </ul></details>
+    <a href="../index.html#loop">Results</a>
+    <a href="../index.html#recent">Recent</a>
+    <a class="resume" href="../index.html#contact">Request resume</a>
+  </nav></div>
+<nav class="where" aria-label="Where you are"><a class="back" href="../index.html#graph">Back to the portfolio</a><a href="../project.html#graph/overview">Knowledge Graph technical page</a></nav>
+<header class="pageband wrap"><svg class="corner" viewBox="584 0 232 176" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><polygon points="612,0 816,0 816,176 706,176" fill="#cf8272"/><polygon points="584,0 600,0 694,176 678,176" fill="#cf8272" opacity=".45"/></svg>
+  <p class="kicker">Knowledge Graph: worked example</p>
+  <h1>A cooling problem, solved and checked by agents</h1>
+  <p class="tagline">One agent invented the problem, a second solved it, and a third checked the answer with a different code. The result shows what agents can do in engineering today, and where they still fail.</p>
+  <p class="go"><a class="btn" href="papers/cold-plate-engineering-report.pdf">Engineering report</a> <a class="btn line" href="papers/cold-plate-method-review.pdf">Method paper</a></p>
+</header>
+<main id="main">
+  <div class="start wrap">
+    <div class="row"><h3>Read this first</h3><div><p><b>The client and the product are fictional. Nothing was built, and no engineer has reviewed the work.</b> The model is two-dimensional. The work and both papers were produced by AI agents (Claude Opus 5.6). The check is independent in code and context, not in model.</p></div></div>
+    <dl class="stats">
+      <div><dt>Design D</dt><dd>recommended at 2.30 L/min, pending a bench test</dd></div>
+      <div><dt>0.12 K</dt><dd>left to the temperature limit at the worst corner</dd></div>
+      <div><dt>Up to 1.5%</dt><dd>flow error that passed all the solving agent's own checks</dd></div>
+      <div><dt>5 h 37 min</dt><dd>from the request to the finished report</dd></div>
+    </dl>
+  </div>
+  <section class="sec wrap" id="problem">
+    <header class="sechead"><h2><span class="num">1</span>The problem</h2>
+    <p class="lead">A lamp with five LED strips sits on a liquid-cooled plate. The plate must stay cool, even and still.</p></header>
+    <div class="duo"><p>Coolant runs through a channel under the plate. There are five channel designs: A is plain, B to D have floor baffles with smaller and smaller gaps, and E has free bars. The task is to choose one design and one flow. Four of the five limits must hold at every combination of tolerances (each one is a "corner"). The mould costs about EUR 60,000.</p><figure class="shot"><a href="img/geometry.png" title="Open at full size"><img src="img/geometry.png" width="1412" height="876" alt="Side views of the plain channel A, the floor baffles of design D and the free square bars of design E, each under an aluminium plate with five LED strips"></a><figcaption>Three of the five designs. B and C are like D with larger gaps.</figcaption></figure></div>
+  </section>
+  <section class="sec wrap" id="setup">
+    <header class="sechead"><h2><span class="num">2</span>The setup</h2>
+    <p class="lead">Three agents with separate, limited views of the problem.</p></header>
+    <table class="loop ">
+    <thead><tr><th scope="col">Role</th><th scope="col">Knew</th><th scope="col">Did not know</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Problem author<br>Claude Opus 5.6</th><td><span class="step">Knew</span>The instructions written by the solving agent.</td><td><span class="step">Did not know</span>The solving agent's plans and the knowledge graph.</td></tr>
+      <tr><th scope="row">Solving agent<br>Claude Opus 5.6</th><td><span class="step">Knew</span>The client brief, the graph, and the instructions it had given the author.</td><td><span class="step">Did not know</span>The sealed answer key, until the review was finished.</td></tr>
+      <tr><th scope="row">Checking agent<br>Claude Opus 5.6</th><td><span class="step">Knew</span>At first the brief and a task description.</td><td><span class="step">Did not know</span>The solving agent's results, until its own first answer was frozen.</td></tr>
+    </tbody>
+    </table>
+    <p>The solving agent took procedures and warnings from the graph and wrote its own flow solver. The checking agent used a different method, finite elements. Two Claude Haiku 5.5 agents looked up published test cases.</p>
+  </section>
+  <section class="sec wrap" id="answer">
+    <header class="sechead"><h2><span class="num">3</span>The answer</h2>
+    <p class="lead">Design D at 2.30 L/min meets all five limits in the two-dimensional model. The margins are very small.</p></header>
+    <table class="loop limits">
+    <thead><tr><th scope="col">Requirement</th><th scope="col">Limit</th><th scope="col">Nominal</th><th scope="col">Worst corner</th><th scope="col">Left</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Peak plate temperature</th><td><span class="step">Limit</span>44.0 °C</td><td><span class="step">Nominal</span>41.2 °C</td><td><span class="step">Worst corner</span>43.88 °C</td><td><span class="step">Left</span><b>0.12 K</b></td></tr>
+      <tr><th scope="row">Pressure drop</th><td><span class="step">Limit</span>400 Pa</td><td><span class="step">Nominal</span>290 Pa</td><td><span class="step">Worst corner</span>394 Pa</td><td><span class="step">Left</span><b>6 Pa</b></td></tr>
+      <tr><th scope="row">Spread between LED strips</th><td><span class="step">Limit</span>9.3 K</td><td><span class="step">Nominal</span>8.25 K</td><td><span class="step">Worst corner</span>9.00 K</td><td><span class="step">Left</span><b>0.30 K</b></td></tr>
+      <tr><th scope="row">Force swing on the plate</th><td><span class="step">Limit</span>2.0 mN</td><td><span class="step">Nominal</span>0</td><td><span class="step">Worst corner</span>0</td><td><span class="step">Left</span>Only with a very steady pump</td></tr>
+      <tr><th scope="row">Heat transfer against a plain channel</th><td><span class="step">Limit</span>at least 1.5 times</td><td><span class="step">Nominal</span>1.83 times</td><td><span class="step">Worst corner</span>No limit set</td><td><span class="step">Left</span>0.33, compared at equal flow</td></tr>
+    </tbody>
+    </table>
+    <p><b>A bench test is required before the mould is ordered.</b> The model leaves out the channel's side walls. By a hand estimate they add 0.4 to 1.6 K, more than the 0.12 K that is left. A pump ripple of about ±0.011% at 10 Hz also uses up the force limit.</p>
+    <p><b>The client's favourite, design E, fails.</b> It sheds vortices and shakes the plate with about ten times the allowed force. Design C passes the limits and is the fallback, but it amplifies small disturbances 35 to 55 times.</p><figure class="shot"><a href="img/fields_E.png" title="Open at full size"><img src="img/fields_E.png" width="1394" height="799" alt="Two panels for design E at 3.8 L/min: flow speed with wavy vortices behind each bar, and temperature with tongues of hot coolant leaving the plate"></a><figcaption>Design E at one instant. The wakes swing behind each bar and pull hot coolant off the plate. A solver that assumes steady flow would not show this.</figcaption></figure>
+  </section>
+  <section class="sec wrap" id="checks">
+    <header class="sechead"><h2><span class="num">4</span>How it was checked</h2>
+    <p class="lead">The solving agent ran the first four checks. The last two came from the checking agent.</p></header>
+    <table class="loop ">
+    <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">What it could not see</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Exact solutions and published cases</th><td><span class="step">Result</span>Errors fell at the expected rate. Published flows matched within a few percent.</td><td><span class="step">What it could not see</span>Whether the production runs get the right inputs.</td></tr>
+      <tr><th scope="row">Mass and heat balances</th><td><span class="step">Result</span>Balanced in every run, heat within 1.9% at worst.</td><td><span class="step">What it could not see</span><b>A wrong flow that is itself conserved.</b></td></tr>
+      <tr><th scope="row">Finer grids</th><td><span class="step">Result</span>Numerical error of 0.08 K and 1 to 4 Pa.</td><td><span class="step">What it could not see</span>The same wrong inlet on every grid.</td></tr>
+      <tr><th scope="row">Hand calculations</th><td><span class="step">Result</span>Every simulated value with a hand range fell inside it.</td><td><span class="step">What it could not see</span>Small errors. The ranges span up to a factor of three.</td></tr>
+      <tr><th scope="row">A second code</th><td><span class="step">Result</span>After the correction, within 0.05 K in peak temperature and 1% in pressure drop.</td><td><span class="step">What it could not see</span>Anything both codes leave out.</td></tr>
+      <tr><th scope="row">Review of the report</th><td><span class="step">Result</span>25 findings, none critical.</td><td><span class="step">What it could not see</span>Its own blind spots. The checker is the same model.</td></tr>
+    </tbody>
+    </table>
+  </section>
+  <section class="sec wrap" id="both">
+    <header class="sechead"><h2><span class="num">5</span>What worked, what went wrong</h2>
+    <p class="lead">Both lists describe the solving agent. The failures are taken mostly from its own method paper.</p></header>
+    <div class="sides"><section><h3>What worked</h3><div class="item"><h4>Doubting the brief</h4><p>The client stated that the flow was steady. The agent simulated it in time and found design E unsteady. A steady calculation would have been wrong by 6 K.</p></div><div class="item"><h4>Predicting before computing</h4><p>Hand calculations came before the production runs, so they could serve as predictions.</p></div><div class="item"><h4>Testing the code first</h4><p>The solver was written from scratch in Rust and tested against exact solutions before use.</p></div><div class="item"><h4>Chasing a small disagreement</h4><p>The two codes differed by about 0.2 K at one corner. The agent asked for the cause, and that exposed the flow error.</p></div><div class="item"><h4>Keeping the wrong numbers</h4><p>The faulty results were kept and labelled, and the error is disclosed at the start of the report.</p></div><div class="item"><h4>Changing the answer late</h4><p>Both agents had preferred design C. The recommendation moved to D when both codes showed that C amplifies disturbances.</p></div></section><section><h3>What went wrong</h3><div class="item"><h4>Its own checks passed a wrong flow</h4><p>Restarted runs carried a flow up to 1.5% off. Only the second code found it. The correction changed the pass or fail result of ten runs.</p></div><div class="item"><h4>It read past a written warning</h4><p>The checker had named amplified disturbances as an open risk. The agent acted two hours later, through a test meant for something else. That effect decided the design.</p></div><div class="item"><h4>It stopped using the graph</h4><p>The last search came 37 minutes in. Of 11 gaps it later reported, four had never been searched for, and verified notes covered two of those at least in part.</p></div><div class="item"><h4>It refined the wrong thing</h4><p>Numerical error was driven down to 0.08 K. The side walls, worth 0.4 to 1.6 K, were not estimated until the review asked.</p></div><div class="item"><h4>It missed a planted trap</h4><p>The heat-transfer limit can be read two ways. The draft chose one without saying so. On the other reading, design D fails.</p></div><div class="item"><h4>It finished too fast</h4><p>The review findings were corrected in 8 minutes, and the corrected report was not reviewed again. More errors turned up later, none in the engineering result.</p></div></section></div><figure class="shot"><a href="img/method-margins.png" title="Open at full size"><img src="img/method-margins.png" width="1667" height="488" alt="Bar chart of what could move the peak temperature: code difference 0.05 K, grid error 0.08 K, flow error 0.10 K, coolant conductivity 0.4 K, side walls 0.4 to 1.6 K, against a margin of 0.12 K"></a><figcaption>What could move the peak temperature of design D. The effort went into the short bars. The two long ones are estimates.</figcaption></figure>
+  </section>
+  <section class="sec wrap" id="next">
+    <header class="sechead"><h2><span class="num">6</span>What changes next</h2>
+    <p class="lead">The method paper proposes 13 changes. Most are recommendations and have not been tried.</p></header>
+    <div class="row"><h3>Already done</h3><div><p>The affected runs were repeated. The solver now compares delivered flow with specified flow in every run and prints an error if they differ.</p></div></div><div class="row"><h3>Proposed</h3><div><ul class="dots"><li>Estimate by hand what the model leaves out before refining it.</li><li>Turn every caveat from a checker into an action or a stated open point.</li><li>Stop a run when delivered and specified inputs differ.</li><li>Return to the graph at every new question.</li><li>Use another model family or a person as the checker, and review the corrected version once more.</li></ul></div></div>
+  </section>
+  <section class="sec wrap" id="limits">
+    <header class="sechead"><h2><span class="num">7</span>Cost and limits</h2>
+    <p class="lead">What the exercise took, and what it cannot show.</p></header>
+    <div class="row"><h3>Cost</h3><div><p>5 h 37 min and about 451,000 tokens written by all agents. The final 128 runs took 6.1 processor-hours. Runs thrown away because of the flow error took another 8.5.</p></div></div><div class="row"><h3>Limits</h3><div><ul class="dots"><li><b>The value of the graph is not measured.</b> Nobody solved the same problem without it.</li><li><b>The checker was the same model as the solver.</b> The two may share blind spots.</li><li><b>The test was not fully blind.</b> The solving agent wrote the author's instructions, which named kinds of trap to include. It still missed one of the four main traps.</li><li><b>No person approved the steps.</b> The run was autonomous, so two approval points in the graph's rules were skipped.</li><li><b>One project is one data point.</b></li></ul></div></div><div class="row shows"><h3>What this shows</h3><div><p><b>An agent can take a narrow engineering problem from a brief to a documented answer in under six hours. Its own checks were not enough to trust that answer.</b> The flow error was caught from outside, and the design still needs a bench test and an engineer.</p></div></div>
+  </section>
+  <section class="sec wrap" id="documents">
+    <header class="sechead"><h2><span class="num">8</span>Full documents</h2>
+    <p class="lead">The engineering report (PDF, 14 pages) holds the calculations, verification and derivations. The method paper (PDF, 6 pages) reviews how the solving agent worked and where it went wrong.</p></header>
+    <div class="row"><h3>Read</h3><div><p class="actions"><a class="btn solid" href="papers/cold-plate-engineering-report.pdf">Engineering report</a> <a class="btn solid" href="papers/cold-plate-method-review.pdf">Method paper</a></p></div></div>
+  </section>
+</main>
+<footer class="foot wrap"><span>Jacob Needham</span><p class="more"><a href="../index.html">Home</a> <a href="../index.html#contact">Request resume</a> <a href="../project.html#graph/overview">Knowledge Graph</a> <a href="https://github.com/needsomeham/">GitHub</a></p></footer>
+<script src="../nav.js"></script>
+</body>
+</html>

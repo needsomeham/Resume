@@ -76,7 +76,7 @@ window.SITE = {
       stats: [
         { n: '2 machines', l: 'the one that searches never touches the broker' },
         { n: 'Seen through', l: 'a class problem carried to a pitch, a built system and a verdict' },
-        { n: 'Paper traded', l: 'three-leg cycles placed and filled concurrently' },
+        { n: 'Paper only', l: 'cycles filled on a paper account; live profit was never shown' },
         { n: 'Clear verdict', l: 'it needs an institutional partner, and I can say exactly why' }
       ],
       overview: [

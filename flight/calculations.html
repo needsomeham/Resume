@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The calculations | Measuring speed with a hole</title>
+<meta name="description" content="Worked numbers with units, code and program output.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&amp;family=Source+Code+Pro&amp;family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;family=STIX+Two+Text:ital,wght@0,400;1,400&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="flight.css">
+<link rel="stylesheet" href="../nav.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<div class="sitebar"><a class="name" href="../index.html">Jacob Needham</a>
+  <nav class="sitenav" aria-label="Main">
+    <a href="../index.html#principles">Principles</a>
+    <details><summary>Projects</summary><ul>
+      <li class="over"><a href="../index.html#work">Projects at a glance</a></li>
+      <li><a href="../project.html#lme/overview" data-id="lme">Lost Mountain Engraving</a></li>
+      <li><a href="../project.html#iterum/overview" data-id="iterum">Iterum Capital</a></li>
+      <li><a href="../project.html#research/overview" data-id="research">Trading Research</a></li>
+      <li><a href="../project.html#graph/overview" data-id="graph">Knowledge Graph</a></li>
+      <li><a href="../project.html#homes/overview" data-id="homes">Home Pricing Engine</a></li>
+      <li><a href="../flight/index.html" data-id="flight" aria-current="true">Flight lesson</a></li>
+      <li><a href="../cfd/index.html" data-id="cfd">CFD worked example</a></li>
+      <li class="all"><a href="../index.html#technical">All technical pages</a></li>
+    </ul></details>
+    <a href="../index.html#loop">Results</a>
+    <a href="../index.html#recent">Recent</a>
+    <a class="resume" href="../index.html#contact">Request resume</a>
+  </nav></div>
+<nav class="where" aria-label="Where you are"><a class="back" href="../index.html">Back to the portfolio</a><a href="../project.html#graph/overview">Knowledge Graph technical page</a><a class="tocjump" href="#toc">Lesson contents</a></nav>
+<header class="head"><div class="in"><h1>The calculations</h1></div></header>
+<div class="frame">
+<main id="main">
+<p class="lead">One short program prints nearly every calculated number in the lesson. This page works four of them by hand, shows the code that does the same work, and then gives the program’s full output.</p>
+
+<h2 id="rerun">Run it yourself</h2>
+<p>From the top folder of the course repository, with Python 3.11 or newer and nothing else installed:</p>
+<pre><code>python videos/pitot-static/calculate.py</code></pre>
+<p>Change <code>SPEED</code> or <code>HEIGHT</code> near the top of the file and run it again. The repository is not public yet, so for now this is a description of how it works and not an invitation.</p>
+<p>The program works in SI units. One knot is 1852/3600 m/s and one foot is 0.3048 m, both exact.</p>
+
+<h2 id="w1">The pressure at 100 knots</h2>
+<p>First the speed in metres per second, then the constant-density formula (2.3) at sea level:</p>
+<div class="eq"><div class="m" tabindex="0">$$V=100\times\frac{1852}{3600}=51.444\ \text{m/s}$$</div></div>
+<div class="eq"><div class="m" tabindex="0">$$\tfrac12\rho_0V^2=\tfrac12\,(1.225)(51.444)^2=1621\ \text{Pa}=1.60\%\ \text{of}\ p_0$$</div></div>
+<p>One more knot is worth $\rho_0V\times0.51444=32$ Pa. Now the compressible formula (5.4), for which $(\gamma-1)/2=0.2$ and $\gamma/(\gamma-1)=3.5$:</p>
+<div class="eq"><div class="m" tabindex="0">$$M=\frac{51.444}{340.294}=0.15118,\qquad 1+0.2M^2=1.0045709$$</div></div>
+<div class="eq"><div class="m" tabindex="0">$$q_c=101\,325\left(1.0045709^{\,3.5}-1\right)=1630\ \text{Pa}$$</div></div>
+<p>The ratio is 1630.3/1621.0, or 0.6% more. The expansion (5.7) predicted $M^2/4=0.0057$, which is the same 0.6%.</p>
+<p>In the course’s shared code, those two formulas are:</p>
+<pre><code>K = atm.GAMMA / (atm.GAMMA - 1)     # 3.5 for air
+
+def dynamic_pressure(speed, rho=atm.RHO0):
+    return rho * speed**2 / 2
+
+def impact_pressure(speed, p=atm.P0, a=atm.A0):
+    if not 0 &lt;= speed &lt; a:
+        raise ValueError("needs a speed from zero up to the speed of sound")
+    return p * ((1 + (atm.GAMMA - 1) / 2 * (speed / a) ** 2) ** K - 1)</code></pre>
+<p class="small">From <code>aero/airdata.py</code>, comments shortened.</p>
+
+<h2 id="w2">The standard atmosphere</h2>
+<p>Every number at a height needs the outside pressure there. The course derives it from two statements. Each slice of air carries the weight above it, and temperature falls steadily with height:</p>
+<div class="eq" id="eA.1"><div class="m" tabindex="0">$$\frac{dp}{dh}=-\rho g,\qquad T=T_0-Lh$$</div><span class="no">(A.1)</span></div>
+<p>Put in $\rho=p/(RT)$ and separate the variables. <span class="added">Filled in:</span></p>
+<div class="eq" id="eA.2"><div class="m" tabindex="0">$$\int_{p_0}^{p}\frac{dp}{p}=-\frac{g}{R}\int_0^h\frac{dh}{T_0-Lh}\quad\Longrightarrow\quad\ln\frac{p}{p_0}=\frac{g}{RL}\ln\frac{T}{T_0}$$</div><span class="no">(A.2)</span></div>
+<div class="eq key" id="eA.3"><div class="m" tabindex="0">$$p(h)=p_0\left(\frac{T_0-Lh}{T_0}\right)^{g/(RL)}$$</div><span class="no">(A.3)</span></div>
+<p>With $T_0=288.15$ K, $L=0.0065$ K/m, $g=9.80665$ m/s² and $R=287.05287$ J/(kg K), the exponent is 5.2559. The model holds up to 11,000 m and the code refuses heights above that. Heights are geopotential metres.</p>
+<div class="tbl"><table class="fulln"><caption>Outside pressure from (A.3)</caption><thead><tr><th>Height</th><th class="n">Pressure</th><th class="n">Change from 3,000 ft</th></tr></thead><tbody>
+<tr><td>2,500 ft</td><td class="n">92,500 Pa</td><td class="n">+1,688 Pa</td></tr>
+<tr><td>2,750 ft</td><td class="n">91,652 Pa</td><td class="n">+841 Pa</td></tr>
+<tr><td>3,000 ft</td><td class="n">90,812 Pa</td><td class="n">0 Pa</td></tr>
+<tr><td>3,250 ft</td><td class="n">89,977 Pa</td><td class="n">−835 Pa</td></tr>
+<tr><td>3,500 ft</td><td class="n">89,149 Pa</td><td class="n">−1,663 Pa</td></tr>
+</tbody></table></div>
+
+<h2 id="w3">True speed at 10,000 feet</h2>
+<p>The dial shows 100 kt, so $q_c=1630.3$ Pa whatever the height. At 10,000 ft (3,048 m), (A.3) gives $\ps=69\,682$ Pa, with $T=268.338$ K and so $a=328.387$ m/s. Undo (5.4) with those values in place of the sea-level ones:</p>
+<div class="eq"><div class="m" tabindex="0">$$\frac{q_c}{\ps}+1=1.023396,\qquad 1.023396^{\,2/7}=1.0066295$$</div></div>
+<div class="eq"><div class="m" tabindex="0">$$V_{\text{true}}=328.387\sqrt{5\,(1.0066295-1)}=59.79\ \text{m/s}=116.2\ \text{kt}$$</div></div>
+<p>The approximation (6.2) gives 116.4 kt.</p>
+
+<h2 id="w4">The needle after a blocked climb</h2>
+<p>This is the puzzle. The tube and drain block at 3,000 ft and 100 kt, and the aeroplane climbs to 3,500 ft. The capsule still holds what it held at 3,000 ft:</p>
+<div class="eq"><div class="m" tabindex="0">$$\text{capsule}=90\,812+1630=92\,442\ \text{Pa}$$</div></div>
+<div class="eq"><div class="m" tabindex="0">$$\text{case}=89\,149\ \text{Pa},\qquad\text{difference}=3293\ \text{Pa}$$</div></div>
+<p>The difference has doubled, though the aeroplane’s speed has not changed. Put it into the dial’s own law (6.1):</p>
+<div class="eq"><div class="m" tabindex="0">$$V_{\text{shown}}=340.294\sqrt{5\left[\left(\frac{3293.2}{101\,325}+1\right)^{2/7}-1\right]}=72.91\ \text{m/s}=141.7\ \text{kt}$$</div></div>
+<p>The code for the dial and for the faults:</p>
+<pre><code>def calibrated_airspeed(qc):
+    if qc &lt;= 0:
+        return 0.0
+    return atm.A0 * (2 / (atm.GAMMA - 1) * ((qc / atm.P0 + 1) ** (1 / K) - 1)) ** 0.5
+
+def reading(cas, h, blocked=None, blocked_at=None):
+    total, static = atm.pressure(h) + impact_pressure(cas), atm.pressure(h)
+    if blocked is None:
+        pass
+    elif blocked == "pitot":
+        total = static
+    elif blocked == "pitot+drain":
+        v0, h0 = blocked_at
+        total = atm.pressure(h0) + impact_pressure(v0)
+    elif blocked == "static":
+        static = atm.pressure(blocked_at[1])
+    else:
+        raise ValueError(f"unknown fault {blocked!r}")
+    return calibrated_airspeed(total - static)</code></pre>
+<p class="small">From <code>aero/airdata.py</code>, comments removed. The next page derives each branch.</p>
+
+<h2 id="output">The full output</h2>
+<p>This is what the program printed when it was run for this page on 30 December 2026.</p>
+<pre tabindex="0"><code>How big is the signal at sea level?
+    kt   rho V^2/2, Pa   % of atmosphere   Pa per knot   compressible, Pa
+    50             405              0.40            16                406  (+0.1%)
+    60             584              0.58            19                585  (+0.2%)
+   100            1621              1.60            32               1630  (+0.6%)
+   150            3647              3.60            49               3694  (+1.3%)
+   250           10131             10.00            81              10498  (+3.6%)
+
+The signal on a Grumman AA-5B Tiger, across its speed range
+  stall, flaps down      53 kt CAS     456 Pa   (speed: grade A)
+  stall, flaps up        56 kt CAS     509 Pa   (speed: grade A)
+  manoeuvring           113 kt CAS    2084 Pa   (speed: grade A)
+  never exceed          174 kt CAS    4981 Pa   (speed: grade A)
+  Speed range 3.3 to 1; pressure range 10.9 to 1
+  Handbook calibration, knots. Dial: true calibrated speed, then the same with static air from the cabin
+     50:  50   46
+    100: 101   96
+    150: 151  145
+
+True airspeed when a perfect dial shows 100 kt
+     0 ft   100.0 kt
+  5000 ft   107.7 kt
+ 10000 ft   116.2 kt
+ 15000 ft   125.8 kt
+
+A true 60 kt, seen through a static port with a pressure error
+  Cp = -0.05: reads 61.5 kt
+  Cp = +0.05: reads 58.5 kt
+  Cp = +0.10: reads 56.9 kt
+
+Blocked at 3000 ft, still flying a true calibrated 100 kt
+height change, ft           -500    -250      +0    +250    +500
+pitot                          0       0       0       0       0
+pitot+drain                    0      70     100     123     142
+static                       142     123     100      70       0
+Outside pressure falls 1663 Pa over that 500 ft climb; the whole signal is 1630 Pa.
+
+The same formula against a real flight recorder
+height, ft  formula, kt  recorded, kt  difference
+     16000          309           305       +1.2%
+     23000          412           405       +1.6%
+     24000          422           412       +2.5%
+     24800          430           420       +2.4%</code></pre>
+<p>“Grade A” is the course’s own mark for a value read in an official or primary document. The lines for −0.05 and +0.10 in the port-error block are the program’s other two cases.</p>
+
+<p>A few numbers in the lesson are not printed here. The Reynolds number of 8,800, for instance, was worked out in the research notes: 5 mm × 25.7 m/s ÷ (1.46 × 10<sup>−5</sup> m²/s).</p>
+
+<h2 id="checks">How the code itself is checked</h2>
+<p>A program can repeat a mistake perfectly, so the course tests it by routes that do not use the formula being tested.</p>
+<ul>
+<li><b>Adding it up.</b> $dp=-\rho V\,dV$ is summed in 20,000 small steps from 60 m/s to rest, with density following pressure. The total agrees with (5.4) to within one part in 10,000.</li>
+<li><b>By hand.</b> Energy gives the temperature at rest and the compression law gives the pressure. The result agrees with the code to one part in 10<sup>12</sup>.</li>
+<li><b>The weight of air.</b> At four heights the slope of $p(h)$ equals $-\rho g$ to one part in a million.</li>
+<li><b>The slow limit.</b> At 5 m/s the compressible and simple formulas agree to one part in 10,000.</li>
+<li><b>There and back.</b> A speed turned into pressure and back returns the same speed at 30, 80 and 170 kt.</li>
+</ul>
+<p>The tests for the air calculations, the flow solver and the lesson pages were run on a copy of the repository for this page. All 77 passed.</p>
+<nav class="pn" aria-label="Previous and next"><a href="assumptions.html"><small>Previous</small>Three assumptions fall</a><a class="nx" href="failures.html"><small>Next</small>Break it</a></nav></main>
+<nav class="toc" id="toc" aria-label="Lesson contents"><div class="stick"><h2>Measuring speed with a hole</h2><ol><li><a href="index.html">The puzzle</a></li><li><a href="derivation.html">From F = ma to an instrument</a></li><li><a href="assumptions.html">Three assumptions fall</a></li><li><a href="calculations.html" aria-current=page>The calculations</a><ol><li><a href="#rerun">Run it yourself</a></li><li><a href="#w1">The pressure at 100 knots</a></li><li><a href="#w2">The standard atmosphere</a></li><li><a href="#w3">True speed at 10,000 feet</a></li><li><a href="#w4">The needle after a blocked climb</a></li><li><a href="#output">The full output</a></li><li><a href="#checks">How the code itself is checked</a></li></ol></li><li><a href="failures.html">Break it</a></li><li><a href="validation.html">Against a flight recorder</a></li><li><a href="simulation.html">Try it yourself</a></li><li><a href="sources.html">Claims, sources and limits</a></li></ol></div></nav>
+</div>
+<footer class="foot"><div class="in">
+<p><b>This is an explanation of engineering, not flight training.</b> It cannot stand in for an instructor, an aeroplane’s own handbook or the current regulations. Do not use any number here to fly, maintain or build a real aeroplane. The project has no connection with the maker of the Tiger.</p>
+<p>Working draft. No video of this lesson has been made.</p>
+<p class="ways"><a href="../index.html">Back to the portfolio</a> <a href="../project.html#graph/overview">Knowledge Graph technical page</a></p>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],
+  macros:{"\\pt":"\\htmlClass{t}{p_t}","\\ps":"\\htmlClass{s}{p_s}"},trust:c=>c.command==="\\htmlClass",strict:false});
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

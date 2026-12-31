@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claims, sources and limits | Measuring speed with a hole</title>
+<meta name="description" content="Twenty claims, their sources, and what is not done.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&amp;family=Source+Code+Pro&amp;family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;family=STIX+Two+Text:ital,wght@0,400;1,400&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="flight.css">
+<link rel="stylesheet" href="../nav.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<div class="sitebar"><a class="name" href="../index.html">Jacob Needham</a>
+  <nav class="sitenav" aria-label="Main">
+    <a href="../index.html#principles">Principles</a>
+    <details><summary>Projects</summary><ul>
+      <li class="over"><a href="../index.html#work">Projects at a glance</a></li>
+      <li><a href="../project.html#lme/overview" data-id="lme">Lost Mountain Engraving</a></li>
+      <li><a href="../project.html#iterum/overview" data-id="iterum">Iterum Capital</a></li>
+      <li><a href="../project.html#research/overview" data-id="research">Trading Research</a></li>
+      <li><a href="../project.html#graph/overview" data-id="graph">Knowledge Graph</a></li>
+      <li><a href="../project.html#homes/overview" data-id="homes">Home Pricing Engine</a></li>
+      <li><a href="../flight/index.html" data-id="flight" aria-current="true">Flight lesson</a></li>
+      <li><a href="../cfd/index.html" data-id="cfd">CFD worked example</a></li>
+      <li class="all"><a href="../index.html#technical">All technical pages</a></li>
+    </ul></details>
+    <a href="../index.html#loop">Results</a>
+    <a href="../index.html#recent">Recent</a>
+    <a class="resume" href="../index.html#contact">Request resume</a>
+  </nav></div>
+<nav class="where" aria-label="Where you are"><a class="back" href="../index.html">Back to the portfolio</a><a href="../project.html#graph/overview">Knowledge Graph technical page</a><a class="tocjump" href="#toc">Lesson contents</a></nav>
+<header class="head"><div class="in"><h1>Claims, sources and limits</h1></div></header>
+<div class="frame">
+<main id="main">
+<p class="lead">The lesson makes 20 numbered claims. Six rest on a calculation that can be rerun. The other fourteen each rest on a document that was opened and read, and not only found in a search.</p>
+
+<h2 id="claims">The claims</h2>
+<div class="tbl big"><table><thead><tr><th class="n">No.</th><th>Claim</th><th>Backed by</th><th>Where</th></tr></thead><tbody><tr id="c1"><td class="n">1</td><td>Pressure rises as air slows: $dp=-\rho V\,dV$</td><td>Calculation</td><td>Derived from $F=ma$</td></tr><tr id="c2"><td class="n">2</td><td>Impact pressure, for constant density and for air that is squeezed</td><td>Calculation</td><td>Derived. Checked by adding up $dp$ in 20,000 steps without the formula</td></tr><tr id="c3"><td class="n">3</td><td>The signal is 1,621 Pa at 100 kt and 405 Pa at 50 kt, at sea level</td><td>Calculation</td><td>Calculated</td></tr><tr id="c4"><td class="n">4</td><td>100 kt calibrated is 116 kt true at 10,000 ft in standard air</td><td>Calculation</td><td>Calculated</td></tr><tr id="c5"><td class="n">5</td><td>What the dial reads for each blocked hole</td><td>Calculation</td><td>Calculated, and the simulation agrees in 60 test cases</td></tr><tr id="c6"><td class="n">6</td><td>The constants of the standard atmosphere</td><td>Source opened</td><td><i>U.S. Standard Atmosphere, 1976</i>, <a href="https://ntrs.nasa.gov/api/citations/19770009539/downloads/19770009539.pdf">NASA-TM-X-74335</a>, pp. 3–4</td></tr><tr id="c7"><td class="n">7</td><td>A blocked tube with an open drain settles to zero</td><td>Source opened</td><td>FAA pilot’s handbook, <a href="https://www.faa.gov/sites/faa.gov/files/10_phak_ch8.pdf">PHAK chapter 8</a>, p. 8-10; NTSB-AAR-75-13, p. 9. Not instant, and a part-blocked tube differs</td></tr><tr id="c8"><td class="n">8</td><td>Makers measure position error in flight and publish it in the handbook</td><td>Source opened</td><td>Measured: <a href="https://www.govinfo.gov/content/pkg/CFR-2010-title14-vol1/pdf/CFR-2010-title14-vol1-sec23-1323.pdf">14 CFR 23.1323(b)</a>, 2010 edition. Published: PHAK, p. 8-9</td></tr><tr id="c9"><td class="n">9</td><td>The Tiger’s never-exceed speed is 174 kt calibrated (200 mph)</td><td>Source opened</td><td>FAA data sheet A16EA, revision 16, AA-5B entry</td></tr><tr id="c10"><td class="n">10</td><td>It stalls at 53 kt calibrated with flaps down, full weight, power off</td><td>Source opened</td><td>Tiger handbook, p. ii</td></tr><tr id="c11"><td class="n">11</td><td>Northwest 6231: tubes and drains iced, recorded airspeed rose in the climb, three killed</td><td>Source opened</td><td><a href="https://libraryonline.erau.edu/online-full-text/ntsb/aircraft-accident-reports/AAR75-13.pdf">NTSB-AAR-75-13</a>, pp. 5–10. Page images read twice</td></tr><tr id="c12"><td class="n">12</td><td>The formula matches that recorder within 1 to 2.5%</td><td>Calculation</td><td>Calculated, against the figures in the claim above</td></tr><tr id="c13"><td class="n">13</td><td>Plain tubes stay within 1% of impact pressure up to between 11° and 28° of tilt</td><td>Source opened</td><td><a href="https://ntrs.nasa.gov/api/citations/19930092297/downloads/19930092297.pdf">NACA Report 1303</a>, pp. 495–505</td></tr><tr id="c14"><td class="n">14</td><td>Friction matters below a Reynolds number of about 1,000</td><td>Source opened</td><td><a href="https://ntrs.nasa.gov/api/citations/19660020457/downloads/19660020457.pdf">NASA CR-76025</a></td></tr><tr id="c15"><td class="n">15</td><td>Linkages that undo the square are real</td><td>Source opened</td><td><a href="https://patents.google.com/patent/US2137194">US patent 2,137,194</a>; <a href="https://digital.library.unt.edu/ark:/67531/metadc65777/m2/1/high_res_d/19930091190.pdf">NACA Report 127</a>, pp. 570–574</td></tr><tr id="c16"><td class="n">16</td><td>Rules for light aeroplanes have long allowed an error of about 3% or 5, whichever is larger</td><td>Source opened</td><td>CAR 3 §3.663 (mph) and 14 CFR 23.1323(b), 1977 (kt). The Tiger predates the 1977 rule, so the lesson must not say it had to meet it</td></tr><tr id="c17"><td class="n">17</td><td>On the Tiger, calibrated speed is 0 to 2 kt above the dial, flaps up or down</td><td>Source opened</td><td>Tiger handbook, figure 5-1, p. 5-10</td></tr><tr id="c18"><td class="n">18</td><td>With static air from the cabin its dial reads 4 to 5 kt above calibrated speed</td><td>Source opened</td><td>Same figure. The handbook’s text, pp. 3-15 and 7-21, says to take off 6 kt and 80 ft above 87 kt. The valve is optional equipment</td></tr><tr id="c19"><td class="n">19</td><td>The Tiger’s tube is under the left wing, with a static port on each side of the rear fuselage</td><td>Source opened</td><td>Tiger handbook, p. 7-21</td></tr><tr id="c20"><td class="n">20</td><td>Its manual limits leaks to 1 mph a minute in the pitot line and 100 ft a minute in the static line</td><td>Source opened</td><td>AA-5 maintenance manual, PDF pp. 548–552</td></tr></tbody></table></div>
+<p class="small">The numbers are the lesson’s own. All fourteen sourced claims carry the course’s grade A, meaning an official or primary document. The lesson’s claims list gives 80 test cases for number 5. The test itself runs 60, so 60 is used here and the list needs correcting.</p>
+
+<h2 id="simple">What the calculations simplify</h2>
+<ul>
+<li>Flow is steady, without friction, at standard temperature.</li>
+<li>Faults happen instantly and seal perfectly. Real ones leak.</li>
+<li>The dial is perfect, with no friction, no lag, and no error in its spring or its scale.</li>
+</ul>
+
+<h2 id="notdone">What is not done</h2>
+<ul>
+<li><b>No video.</b> The plan for it is a draft waiting for approval, and the script has not been written.</li>
+<li><b>No expert review on record.</b> The course’s notes ask for a flight instructor’s view on what a pilot should do about a false reading. That is still open, and that part is not written.</li>
+<li><b>The capsule has no real dimensions.</b> Diameter, thickness and travel in a modern indicator were not found. The render uses estimated sizes, a textbook shape and exaggerated movement. The plan is to open and measure a scrap instrument.</li>
+<li><b>No tilt figure for the Tiger’s own tube.</b> The 11° to 28° range is for the tubes NACA tested. The 5 mm tube in the friction example is also only an example.</li>
+<li><b>Port error is not predicted.</b> It has to be measured, and the lesson says so.</li>
+<li><b>One accident, one fault.</b> The flight-recorder check covers a blocked tube and drain. No recorded flight has been compared with the static-port formula.</li>
+<li><b>The 1 to 2.5% difference is not explained.</b> The assumptions that could cause it are <a href="validation.html#miss">listed</a>, and none has been tested against the weather or instruments of the day.</li>
+</ul>
+
+<h2 id="corrections">Corrections</h2>
+<p>None are recorded on the lesson’s page yet. The course promises to list them there.</p>
+<nav class="pn" aria-label="Previous and next"><a href="simulation.html"><small>Previous</small>Try it yourself</a></nav></main>
+<nav class="toc" id="toc" aria-label="Lesson contents"><div class="stick"><h2>Measuring speed with a hole</h2><ol><li><a href="index.html">The puzzle</a></li><li><a href="derivation.html">From F = ma to an instrument</a></li><li><a href="assumptions.html">Three assumptions fall</a></li><li><a href="calculations.html">The calculations</a></li><li><a href="failures.html">Break it</a></li><li><a href="validation.html">Against a flight recorder</a></li><li><a href="simulation.html">Try it yourself</a></li><li><a href="sources.html" aria-current=page>Claims, sources and limits</a><ol><li><a href="#claims">The claims</a></li><li><a href="#simple">What the calculations simplify</a></li><li><a href="#notdone">What is not done</a></li><li><a href="#corrections">Corrections</a></li></ol></li></ol></div></nav>
+</div>
+<footer class="foot"><div class="in">
+<p><b>This is an explanation of engineering, not flight training.</b> It cannot stand in for an instructor, an aeroplane’s own handbook or the current regulations. Do not use any number here to fly, maintain or build a real aeroplane. The project has no connection with the maker of the Tiger.</p>
+<p>Working draft. No video of this lesson has been made.</p>
+<p class="ways"><a href="../index.html">Back to the portfolio</a> <a href="../project.html#graph/overview">Knowledge Graph technical page</a></p>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],
+  macros:{"\\pt":"\\htmlClass{t}{p_t}","\\ps":"\\htmlClass{s}{p_s}"},trust:c=>c.command==="\\htmlClass",strict:false});
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

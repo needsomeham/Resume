@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measuring speed with a hole</title>
+<meta name="description" content="The opening of a complete lesson on how an aeroplane measures its airspeed: the puzzle, the contents and the status.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&amp;family=Source+Code+Pro&amp;family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;family=STIX+Two+Text:ital,wght@0,400;1,400&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="flight.css">
+<link rel="stylesheet" href="../nav.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<div class="sitebar"><a class="name" href="../index.html">Jacob Needham</a>
+  <nav class="sitenav" aria-label="Main">
+    <a href="../index.html#principles">Principles</a>
+    <details><summary>Projects</summary><ul>
+      <li class="over"><a href="../index.html#work">Projects at a glance</a></li>
+      <li><a href="../project.html#lme/overview" data-id="lme">Lost Mountain Engraving</a></li>
+      <li><a href="../project.html#iterum/overview" data-id="iterum">Iterum Capital</a></li>
+      <li><a href="../project.html#research/overview" data-id="research">Trading Research</a></li>
+      <li><a href="../project.html#graph/overview" data-id="graph">Knowledge Graph</a></li>
+      <li><a href="../project.html#homes/overview" data-id="homes">Home Pricing Engine</a></li>
+      <li><a href="../flight/index.html" data-id="flight" aria-current="true">Flight lesson</a></li>
+      <li><a href="../cfd/index.html" data-id="cfd">CFD worked example</a></li>
+      <li class="all"><a href="../index.html#technical">All technical pages</a></li>
+    </ul></details>
+    <a href="../index.html#loop">Results</a>
+    <a href="../index.html#recent">Recent</a>
+    <a class="resume" href="../index.html#contact">Request resume</a>
+  </nav></div>
+<nav class="where" aria-label="Where you are"><a class="back" href="../index.html">Back to the portfolio</a><a href="../project.html#graph/overview">Knowledge Graph technical page</a><a class="tocjump" href="#toc">Lesson contents</a></nav>
+<header class="opening"><div class="in"><div><h1>Measuring speed with a hole</h1>
+<p>An aeroplane holds a steady 100 knots and climbs 500 feet. The airspeed needle rises to 142.</p><p>Nothing got faster. What happened?</p>
+<a class="go" href="derivation.html">Start the derivation</a></div><svg viewBox="0 0 400 400" role="img" aria-label="An airspeed dial. A dashed needle marks 100 knots at the start; the solid needle now shows 142."><defs><marker id="dk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="dt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--total)"/></marker><marker id="ds" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--static)"/></marker></defs><circle cx="200" cy="200" r="192" fill="var(--on-field)"/><circle cx="200" cy="200" r="178" fill="none" stroke="var(--paper)" stroke-width="1.5"/><line x1="124.0" y1="331.6" x2="113.0" y2="350.7" stroke="var(--paper)" stroke-width="3.5"/><text x="135.0" y="320.6" text-anchor="middle" font-size="23" font-weight="600" style="fill:var(--paper)">0</text><line x1="98.9" y1="331.7" x2="94.1" y2="338.0" stroke="var(--paper)" stroke-width="1.6"/><line x1="86.9" y1="313.1" x2="77.0" y2="323.0" stroke="var(--paper)" stroke-width="1.6"/><line x1="68.3" y1="301.1" x2="62.0" y2="305.9" stroke="var(--paper)" stroke-width="1.6"/><line x1="68.4" y1="276.0" x2="49.3" y2="287.0" stroke="var(--paper)" stroke-width="3.5"/><text x="87.4" y="273.0" text-anchor="middle" font-size="23" font-weight="600" style="fill:var(--paper)">20</text><line x1="46.6" y1="263.5" x2="39.2" y2="266.6" stroke="var(--paper)" stroke-width="1.6"/><line x1="45.5" y1="241.4" x2="31.9" y2="245.0" stroke="var(--paper)" stroke-width="1.6"/><line x1="35.4" y1="221.7" x2="27.5" y2="222.7" stroke="var(--paper)" stroke-width="1.6"/><line x1="48.0" y1="200.0" x2="26.0" y2="200.0" stroke="var(--paper)" stroke-width="3.5"/><text x="70.0" y="208.0" text-anchor="middle" font-size="23" font-weight="600" style="fill:var(--paper)">40</text><line x1="35.4" y1="178.3" x2="27.5" y2="177.3" stroke="var(--paper)" stroke-width="1.6"/><line x1="45.5" y1="158.6" x2="31.9" y2="155.0" stroke="var(--paper)" stroke-width="1.6"/><line x1="46.6" y1="136.5" x2="39.2" y2="133.4" stroke="var(--paper)" stroke-width="1.6"/><line x1="68.4" y1="124.0" x2="49.3" y2="113.0" stroke="var(--paper)" stroke-width="3.5"/><text x="87.4" y="143.0" text-anchor="middle" font-size="23" font-weight="600" style="fill:var(--paper)">60</text><line x1="68.3" y1="98.9" x2="62.0" y2="94.1" stroke="var(--paper)" stroke-width="1.6"/><line x1="86.9" y1="86.9" x2="77.0" y2="77.0" stroke="var(--paper)" stroke-width="1.6"/><line x1="98.9" y1="68.3" x2="94.1" y2="62.0" stroke="var(--paper)" stroke-width="1.6"/><line x1="124.0" y1="68.4" x2="113.0" y2="49.3" stroke="var(--paper)" stroke-width="3.5"/><text x="135.0" y="95.4" text-anchor="middle" font-size="23" font-weight="600" style="fill:var(--paper)">80</text><line x1="136.5" y1="46.6" x2="133.4" y2="39.2" stroke="var(--paper)" stroke-width="1.6"/><line x1="158.6" y1="45.5" x2="155.0" y2="31.9" stroke="var(--paper)" stroke-width="1.6"/><line x1="178.3" y1="35.4" x2="177.3" y2="27.5" stroke="var(--paper)" stroke-width="1.6"/><line x1="200.0" y1="48.0" x2="200.0" y2="26.0" stroke="var(--paper)" stroke-width="3.5"/><text x="200.0" y="78.0" text-anchor="middle" font-size="23" font-weight="600" style="fill:var(--paper)">100</text><line x1="221.7" y1="35.4" x2="222.7" y2="27.5" stroke="var(--paper)" stroke-width="1.6"/><line x1="241.4" y1="45.5" x2="245.0" y2="31.9" stroke="var(--paper)" stroke-width="1.6"/><line x1="263.5" y1="46.6" x2="266.6" y2="39.2" stroke="var(--paper)" stroke-width="1.6"/><line x1="276.0" y1="68.4" x2="287.0" y2="49.3" stroke="var(--paper)" stroke-width="3.5"/><text x="265.0" y="95.4" text-anchor="middle" font-size="23" font-weight="600" style="fill:var(--paper)">120</text><line x1="301.1" y1="68.3" x2="305.9" y2="62.0" stroke="var(--paper)" stroke-width="1.6"/><line x1="313.1" y1="86.9" x2="323.0" y2="77.0" stroke="var(--paper)" stroke-width="1.6"/><line x1="331.7" y1="98.9" x2="338.0" y2="94.1" stroke="var(--paper)" stroke-width="1.6"/><line x1="331.6" y1="124.0" x2="350.7" y2="113.0" stroke="var(--paper)" stroke-width="3.5"/><text x="312.6" y="143.0" text-anchor="middle" font-size="23" font-weight="600" style="fill:var(--paper)">140</text><line x1="353.4" y1="136.5" x2="360.8" y2="133.4" stroke="var(--paper)" stroke-width="1.6"/><line x1="354.5" y1="158.6" x2="368.1" y2="155.0" stroke="var(--paper)" stroke-width="1.6"/><line x1="364.6" y1="178.3" x2="372.5" y2="177.3" stroke="var(--paper)" stroke-width="1.6"/><line x1="352.0" y1="200.0" x2="374.0" y2="200.0" stroke="var(--paper)" stroke-width="3.5"/><text x="330.0" y="208.0" text-anchor="middle" font-size="23" font-weight="600" style="fill:var(--paper)">160</text><line x1="364.6" y1="221.7" x2="372.5" y2="222.7" stroke="var(--paper)" stroke-width="1.6"/><line x1="354.5" y1="241.4" x2="368.1" y2="245.0" stroke="var(--paper)" stroke-width="1.6"/><line x1="353.4" y1="263.5" x2="360.8" y2="266.6" stroke="var(--paper)" stroke-width="1.6"/><line x1="331.6" y1="276.0" x2="350.7" y2="287.0" stroke="var(--paper)" stroke-width="3.5"/><text x="312.6" y="273.0" text-anchor="middle" font-size="23" font-weight="600" style="fill:var(--paper)">180</text><line x1="331.7" y1="301.1" x2="338.0" y2="305.9" stroke="var(--paper)" stroke-width="1.6"/><line x1="313.1" y1="313.1" x2="323.0" y2="323.0" stroke="var(--paper)" stroke-width="1.6"/><line x1="301.1" y1="331.7" x2="305.9" y2="338.0" stroke="var(--paper)" stroke-width="1.6"/><line x1="276.0" y1="331.6" x2="287.0" y2="350.7" stroke="var(--paper)" stroke-width="3.5"/><text x="265.0" y="320.6" text-anchor="middle" font-size="23" font-weight="600" style="fill:var(--paper)">200</text><text x="200" y="258" text-anchor="middle" font-size="17" style="fill:var(--paper)">airspeed</text><text x="200" y="282" text-anchor="middle" font-size="17" style="fill:var(--paper)">knots</text><line x1="200.0" y1="200.0" x2="200.0" y2="94.0" stroke="var(--paper)" stroke-width="3" stroke-dasharray="7 7"/><path d="M205.8 126.2 L206.8 126.3 L207.7 126.4 L208.7 126.5 L209.7 126.6 L210.6 126.8 L211.6 126.9 L212.5 127.1 L213.5 127.2 L214.4 127.4 L215.4 127.6 L216.3 127.8 L217.3 128.0 L218.2 128.3 L219.2 128.5 L220.1 128.8 L221.0 129.0 L221.9 129.3 L222.9 129.6 L223.8 129.9 L224.7 130.2 L225.6 130.6 L226.5 130.9 L227.4 131.3 L228.3 131.6 L229.2 132.0 L230.1 132.4 L231.0 132.8 L231.9 133.2 L232.7 133.6 L233.6 134.1 L234.5 134.5 L235.3 135.0 L236.2 135.4 L237.0 135.9 L237.8 136.4 L238.7 136.9 L239.5 137.4 L240.3 137.9 L241.1 138.5 L241.9 139.0 L242.7 139.6 L243.5 140.1 L244.3 140.7 L245.0 141.3 L245.8 141.9 L246.6 142.5 L247.3 143.1 L248.1 143.7 L248.8 144.4 L249.5 145.0 L250.2 145.7 L250.9 146.3 L251.6 147.0 L252.3 147.7 L253.0 148.4 L253.7 149.1 L254.3 149.8 L255.0 150.5 L255.6 151.2 L256.3 151.9 L256.9 152.7 L257.5 153.4 L258.1 154.2 L258.7 155.0 L259.3 155.7 L259.9 156.5 L260.4 157.3 L261.0 158.1 L261.5 158.9" fill="none" stroke="var(--field)" stroke-width="3" stroke-linejoin="round"/><path d="M270.2 173.7L255.2 163.9L269.1 155.8z" fill="var(--field)"/><line x1="200.0" y1="200.0" x2="295.9" y2="150.3" stroke="var(--field)" stroke-width="7"/><circle cx="200" cy="200" r="14" fill="var(--paper)"/></svg></div></header>
+<div class="frame">
+<main id="main">
+<h2 id="learn" style="margin-top:0">What this lesson establishes</h2>
+<p>You are sealed in a cockpit with no view and you need to know how fast the air is going past. The only thing the air can do to you is push. This lesson asks what that push must be, starting from $F=ma$ on one small cube of air, and follows the answer until it has specified a working instrument: how many holes it needs, where they go, what sits behind them and how the dial has to be marked.</p>
+<p>Then it questions each assumption it made on the way. Some of the answers turn into corrections that pilots use. One turns out to be beyond derivation, and the lesson says so. Finally it blocks the holes, one at a time, and predicts what the needle will do. The puzzle above is one of those cases, and it has happened to a real aeroplane, whose flight recorder the last prediction is tested against.</p>
+<p>You need $F=ma$ and the idea of adding up small changes, which is to say an integral. You need to know nothing about aeroplanes.</p>
+
+<h2 id="contents">Contents</h2>
+<ol class="chapters">
+<li><a href="derivation.html">From F = ma to an instrument</a><span>One cube of air, brought to rest. The result decides the shape of the machine, and how small a signal it has to live on.</span></li>
+<li><a href="assumptions.html">Three assumptions fall</a><span>Constant density, sea-level air, and a side hole that feels nothing. What each one costs and what replaces it.</span></li>
+<li><a href="calculations.html">The calculations</a><span>Worked numbers with units, the code that produces them, its output, and how to run it again.</span></li>
+<li><a href="failures.html">Break it</a><span>Tube, drain and static port blocked in turn. Each failure derived from one rule, then given numbers.</span></li>
+<li><a href="validation.html">Against a flight recorder</a><span>The formula beside what was recorded on Northwest Airlines flight 6231, including how far apart they are.</span></li>
+<li><a href="simulation.html">Try it yourself</a><span>The lesson’s simulation, with things to predict before you touch it.</span></li>
+<li><a href="sources.html">Claims, sources and limits</a><span>All 20 claims with what backs each one, and a list of what is not done.</span></li>
+</ol>
+
+<div class="status" id="status">
+<h2>Status: a working draft, with no video</h2>
+<p>This is the first lesson of a planned video course, “learn to fly, and to build what you’re flying”, which derives each part of an aeroplane from a law the viewer already accepts. The derivation, calculations, simulation and source list exist and are what you see here. The script has not been written and no video has been made or published.</p>
+<p>AI agents did the drafting, working to Jacob Needham’s direction. The method he set is the reason for the layout: calculate first and draw second, give every claim a source that was opened or a calculation that can be rerun, and test the result against something outside the project. No review by a pilot, flight instructor or engineer is on record.</p>
+</div>
+<nav class="pn" aria-label="Previous and next"><a class="nx" href="derivation.html"><small>Next</small>From F = ma to an instrument</a></nav></main>
+<nav class="toc" id="toc" aria-label="Lesson contents"><div class="stick"><h2>Measuring speed with a hole</h2><ol><li><a href="index.html" aria-current=page>The puzzle</a></li><li><a href="derivation.html">From F = ma to an instrument</a></li><li><a href="assumptions.html">Three assumptions fall</a></li><li><a href="calculations.html">The calculations</a></li><li><a href="failures.html">Break it</a></li><li><a href="validation.html">Against a flight recorder</a></li><li><a href="simulation.html">Try it yourself</a></li><li><a href="sources.html">Claims, sources and limits</a></li></ol></div></nav>
+</div>
+<footer class="foot"><div class="in">
+<p><b>This is an explanation of engineering, not flight training.</b> It cannot stand in for an instructor, an aeroplane’s own handbook or the current regulations. Do not use any number here to fly, maintain or build a real aeroplane. The project has no connection with the maker of the Tiger.</p>
+<p>Working draft. No video of this lesson has been made.</p>
+<p class="ways"><a href="../index.html">Back to the portfolio</a> <a href="../project.html#graph/overview">Knowledge Graph technical page</a></p>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],
+  macros:{"\\pt":"\\htmlClass{t}{p_t}","\\ps":"\\htmlClass{s}{p_s}"},trust:c=>c.command==="\\htmlClass",strict:false});
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

@@ -372,6 +372,8 @@ def in_manifest(path: str, manifest: list[str]) -> bool:
 ## Papers
 
 - [Sample design document: gas-sensor calibration with near-collinear predictors](papers/graph-sample-design-document.pdf) (12 pages). A design document written by a reader agent traversing the graph, reproduced as the agent produced it. Its own first section states its status: it had not been through the checker when written, three must-fix items were raised afterwards and are not applied in this copy, and no engineer has reviewed it. The bracketed tags point to its traceability table, and the ledger and scripts it refers to stay in the private repository.
+- [Selection of a Flow Insert and Coolant Flow Rate for a Line-Scan LED Cold Plate](cfd/papers/cold-plate-engineering-report.pdf) (14 pages, 31 December 2026). An engineering report written by an AI agent for a fictional client, using the graph and a flow solver the agent wrote. A second agent checked it with its own code. No physical test was made and no human engineer has reviewed it. A [short brief](cfd/index.html) explains the setup.
+- [Method review of the cooling example](cfd/papers/cold-plate-method-review.pdf) (6 pages). How the solving agent worked, where it went wrong, and what changes next. Also written by an AI agent.
 
 ## Limitations
 

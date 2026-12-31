@@ -150,7 +150,7 @@ sequenceDiagram
 2. **The seam is a placement choice, not a precision fix.** Rejected: tightening rotary accuracy. The evidence was a burn where the wrap distance was correct and the joint was still visibly misaligned.
 3. **Interval beam, not a scalar radius.** Rejected: a Gaussian blur, because ablation makes marks bolder, so a blur moves the preview the wrong way.
 4. **Static authorization matrix.** Rejected: relying on row-level security alone.
-5. **Local gate receipts instead of hosted CI**, because the month's CI minutes ran out and the team chose to move the check onto the machine of whoever lands the work (see the paper below).
+5. **Local gate receipts instead of hosted CI**, because the month's CI minutes ran out and the team chose to move the check onto the machine of whoever lands the work.
 
 ## Mechanics
 
@@ -227,7 +227,7 @@ A pure module over the TypeScript compiler AST. For each exported route handler 
 
 ### Agent workflow
 
-The coordination mechanics are described in the paper listed below: claims in a shared state file, one agent per worktree, hooks, a signed local gate and batch landing.
+The coordination mechanics: claims in a shared state file, one agent per worktree, hooks, a signed local gate and batch landing.
 
 ## Code
 

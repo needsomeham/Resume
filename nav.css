@@ -1,0 +1,43 @@
+/* Site navigation, the same on every page. Self-contained so the flight lesson can use it with its own stylesheet. */
+.sitenav{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:4px 30px;font:600 16px/1.4 'Montserrat','Segoe UI',sans-serif}
+.sitenav>a,.sitenav summary{padding:10px 0;color:#3b4159;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:6px}
+.sitenav>a:hover,.sitenav summary:hover{text-decoration-color:#cf8272}
+.sitenav details{position:relative;padding:0}
+.sitenav summary{display:flex;align-items:center;gap:9px;margin:0;font:inherit;cursor:pointer;list-style:none}
+.sitenav summary::-webkit-details-marker{display:none}
+.sitenav summary::after{content:'';width:8px;height:8px;margin-top:-4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.sitenav details[open] summary{margin:0;text-decoration-color:#cf8272}
+.sitenav details[open] summary::after{margin-top:4px;transform:rotate(225deg)}
+.sitenav ul{position:absolute;z-index:20;left:-20px;top:calc(100% + 6px);width:290px;margin:0;padding:8px 0;list-style:none;background:#fff;border:1px solid #3b4159;border-top:4px solid #cf8272}
+.sitenav li{margin:0}
+.sitenav li a{display:block;padding:11px 20px;color:#3b4159;font-weight:500;text-decoration:none}
+.sitenav li a:hover{background:#ecedee}
+.sitenav li a[aria-current]{font-weight:700}
+.sitenav li.all{margin-top:8px;padding-top:8px;border-top:1px solid #cdd0d4}
+.sitenav :focus-visible{outline:3px solid #3b4159;outline-offset:3px}
+.sitenav li a:focus-visible{outline-offset:-3px}
+.sitenav>a.resume{padding:10px 18px;border:1.5px solid #3b4159;text-decoration:none}
+.sitenav>a.resume:hover{background:#ecedee}
+/* on the navy landing header */
+.band .sitenav>a:not(.resume),.band .sitenav summary{color:#fff}
+.band .sitenav>a.resume{margin-left:auto;background:#fff;border-color:#fff}
+.band .sitenav>:is(a,details):focus-visible,.band .sitenav summary:focus-visible{outline-color:#fff}
+
+/* inner pages: name and navigation, then a second row for where you are */
+.sitebar,.where{padding-inline:max(clamp(18px,4vw,40px),calc((100% - var(--bar,980px))/2))}
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 32px;padding-block:18px;background:#fff}
+.sitebar .name{padding:8px 0;color:#3b4159;font:600 19px/1.3 'Montserrat','Segoe UI',sans-serif;text-decoration:none}
+.sitebar .name:hover{text-decoration:underline;text-decoration-color:#cf8272;text-decoration-thickness:2px;text-underline-offset:5px}
+.where{display:flex;flex-wrap:wrap;gap:0 26px;padding-block:6px;border-top:1px solid #cdd0d4;background:#fff;font:400 16px/1.4 'Source Sans 3','Segoe UI',sans-serif}
+.where a{padding:9px 0;color:#3d404c;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:5px}
+.where a:hover{color:#3b4159;text-decoration-color:#cf8272}
+.where a[aria-current]{color:#3b4159;font-weight:600;text-decoration-color:#cf8272}
+.where .back::before{content:'\2190\00a0'}
+
+@media(max-width:640px){
+  .sitenav{gap:2px 22px}
+  .sitenav details{position:static}
+  .sitenav ul{left:0;right:0;width:auto;top:46px}
+  .sitenav>a.resume,.band .sitenav>a.resume{margin:8px 0 0}
+}
+.sitenav li.over{margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #cdd0d4}

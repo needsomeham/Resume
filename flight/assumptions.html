@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three assumptions fall | Measuring speed with a hole</title>
+<meta name="description" content="Compressibility, calibrated airspeed and static-port error, each derived.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&amp;family=Source+Code+Pro&amp;family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;family=STIX+Two+Text:ital,wght@0,400;1,400&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="flight.css">
+<link rel="stylesheet" href="../nav.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<div class="sitebar"><a class="name" href="../index.html">Jacob Needham</a>
+  <nav class="sitenav" aria-label="Main">
+    <a href="../index.html#principles">Principles</a>
+    <details><summary>Projects</summary><ul>
+      <li class="over"><a href="../index.html#work">Projects at a glance</a></li>
+      <li><a href="../project.html#lme/overview" data-id="lme">Lost Mountain Engraving</a></li>
+      <li><a href="../project.html#iterum/overview" data-id="iterum">Iterum Capital</a></li>
+      <li><a href="../project.html#research/overview" data-id="research">Trading Research</a></li>
+      <li><a href="../project.html#graph/overview" data-id="graph">Knowledge Graph</a></li>
+      <li><a href="../project.html#homes/overview" data-id="homes">Home Pricing Engine</a></li>
+      <li><a href="../flight/index.html" data-id="flight" aria-current="true">Flight lesson</a></li>
+      <li><a href="../cfd/index.html" data-id="cfd">CFD worked example</a></li>
+      <li class="all"><a href="../index.html#technical">All technical pages</a></li>
+    </ul></details>
+    <a href="../index.html#loop">Results</a>
+    <a href="../index.html#recent">Recent</a>
+    <a class="resume" href="../index.html#contact">Request resume</a>
+  </nav></div>
+<nav class="where" aria-label="Where you are"><a class="back" href="../index.html">Back to the portfolio</a><a href="../project.html#graph/overview">Knowledge Graph technical page</a><a class="tocjump" href="#toc">Lesson contents</a></nav>
+<header class="head"><div class="in"><h1>Three assumptions fall</h1></div></header>
+<div class="frame">
+<main id="main">
+<p class="lead">The last page reached an instrument by assuming seven things. Three of them are wrong often enough to change the machine, the dial or the handbook. Take them in turn.</p>
+<p class="small">Lines marked “Filled in” are algebra that the lesson’s own draft skips. They were added here so that every step can be checked.</p>
+
+<h2 id="density">5. Constant density</h2>
+<p>Air is squeezed as it stops, so $\rho$ rises along the path and cannot be taken outside the integral in (2.1). Two facts replace the assumption.</p>
+<p><b>Energy.</b> If no heat is added and no work is done, the energy of motion turns into warmth. For each kilogram of air,</p>
+<div class="note"><b>Assumed here</b>No heat is added, no work is done and no friction acts between the free stream and the mouth. Air obeys p = ρRT.</div>
+<div class="eq" id="e5.1"><div class="m" tabindex="0">$$c_pT+\tfrac12V^2=c_pT_t$$</div><span class="no">(5.1)</span></div>
+<p><b>Compression without loss.</b> When a gas is squeezed with no heat added and no friction, $p/\rho^\gamma$ stays constant. We want that in terms of temperature. <span class="added">Filled in:</span> put $\rho=p/(RT)$ into it, so that $p^{\,1-\gamma}\,T^{\,\gamma}$ is constant, and compare the two ends of the path.</p>
+<div class="eq" id="e5.2"><div class="m" tabindex="0">$$\frac{\pt}{\ps}=\left(\frac{T_t}{T}\right)^{\gamma/(\gamma-1)}$$</div><span class="no">(5.2)</span></div>
+<p>Now write the temperature ratio in terms of speed. Divide (5.1) by $c_pT$, then use $c_p=\gamma R/(\gamma-1)$ and the speed of sound $a=\sqrt{\gamma RT}$:</p>
+<div class="eq" id="e5.3"><div class="m" tabindex="0">$$\frac{T_t}{T}=1+\frac{V^2}{2c_pT}=1+\frac{\gamma-1}{2}\,\frac{V^2}{\gamma RT}=1+\frac{\gamma-1}{2}\,\frac{V^2}{a^2}$$</div><span class="no">(5.3)</span></div>
+<p>With $M=V/a$, put (5.3) into (5.2) and subtract $\ps$:</p>
+<div class="eq key" id="e5.4"><div class="m" tabindex="0">$$q_c=\pt-\ps=\ps\left[\left(1+\frac{\gamma-1}{2}M^2\right)^{\gamma/(\gamma-1)}-1\right]$$</div><span class="no">(5.4)</span></div>
+<h3>Does it contain the old answer?</h3>
+<p>A better formula should agree with the one it replaces wherever that one was good. Expand (5.4) for small $M$. <span class="added">Filled in:</span> use $(1+x)^n=1+nx+\tfrac12n(n-1)x^2+\cdots$ with $x=\tfrac{\gamma-1}{2}M^2$ and $n=\tfrac{\gamma}{\gamma-1}$. Then</p>
+<div class="eq" id="e5.5"><div class="m" tabindex="0">$$nx=\frac{\gamma M^2}{2},\qquad \tfrac12n(n-1)x^2=\tfrac12\cdot\frac{\gamma}{(\gamma-1)^2}\cdot\frac{(\gamma-1)^2}{4}M^4=\frac{\gamma M^4}{8}$$</div><span class="no">(5.5)</span></div>
+<p>and so</p>
+<div class="eq" id="e5.6"><div class="m" tabindex="0">$$q_c=\ps\left(\frac{\gamma M^2}{2}+\frac{\gamma M^4}{8}+\cdots\right)=\frac{\gamma \ps M^2}{2}\left(1+\frac{M^2}{4}+\cdots\right)$$</div><span class="no">(5.6)</span></div>
+<p>Because $a^2=\gamma RT=\gamma \ps/\rho$, we have $\gamma \ps M^2=\rho V^2$. That gives</p>
+<div class="eq" id="e5.7"><div class="m" tabindex="0">$$q_c=\tfrac12\rho V^2\left(1+\frac{M^2}{4}+\cdots\right)$$</div><span class="no">(5.7)</span></div>
+<p>The old answer is there, multiplied by a correction that starts with $M^2/4$. At 100 kt it adds 0.6% to the pressure, or 0.3% to the speed, since speed goes as the square root. At 250 kt it adds 3.6% to the pressure. The simple formula is good for a light aeroplane and not for a jet.</p>
+
+<h2 id="sealevel">6. Sea-level air</h2>
+<p>Equation (5.4) needs the outside pressure and the speed of sound. A dial knows neither. It receives one difference, $q_c$, so whoever marks the dial must choose the rest once and for all. The choice is the standard sea-level values $p_0$ and $a_0$.</p>
+<p><span class="added">Filled in:</span> set $\ps=p_0$ and $a=a_0$ in (5.4) and undo it from the outside in. Divide by $p_0$ and add one; raise to the power $(\gamma-1)/\gamma$; subtract one; multiply by $2/(\gamma-1)$; take the root.</p>
+<div class="eq key" id="e6.1"><div class="m" tabindex="0">$$V_c=a_0\sqrt{\frac{2}{\gamma-1}\left[\left(\frac{q_c}{p_0}+1\right)^{(\gamma-1)/\gamma}-1\right]}$$</div><span class="no">(6.1)</span></div>
+<p>This is <b>calibrated airspeed</b>. In thinner air you must go faster to make the same pressure. For slow aeroplanes, equate the pressures in the simple form:</p>
+<div class="eq" id="e6.2"><div class="m" tabindex="0">$$\tfrac12\rho V_{\text{true}}^2\approx\tfrac12\rho_0V_c^2\quad\Longrightarrow\quad V_{\text{true}}\approx V_c\sqrt{\frac{\rho_0}{\rho}}$$</div><span class="no">(6.2)</span></div>
+<p>At 10,000 ft in standard air, a perfect dial showing 100 kt means 116 kt through the air.</p>
+<h3>The “wrong” speed is the useful one</h3>
+<p>Lift is $L=\tfrac12\rho V^2S\,C_L$, where $S$ is the wing area and $C_L$ the lift coefficient. The wing feels the same $\tfrac12\rho V^2$ that the tube does. A given weight, at the same load factor, therefore stalls at the same <em>calibrated</em> speed at any height, for as long as the greatest lift coefficient the wing can reach does not change. The dial does not report true speed. It reports what the wing responds to.</p>
+
+<h2 id="port">7. A side hole that feels nothing</h2>
+<p>Air speeds up and slows down as it passes round the fuselage. By (1.4), so does the pressure on the skin. Describe the error at a hole by comparing it with the pressure we are trying to measure:</p>
+<div class="eq" id="e7.1"><div class="m" tabindex="0">$$C_p=\frac{p_{\text{hole}}-\ps}{\tfrac12\rho V^2}$$</div><span class="no">(7.1)</span></div>
+<p>A perfect port sits where $C_p=0$. Such places are few, and they move with angle of attack and flap setting. Even a simple streamlined body has at least two, one forward and one aft (<a href="https://ntrs.nasa.gov/api/citations/19930092348/downloads/19930092348.pdf">NACA Report 1364</a>). A port on each side, joined together, partly cancels the error from flying slightly sideways.</p>
+<p>What does a port error do to the reading? <span class="added">Filled in:</span> the case now holds $\ps+C_p\,\tfrac12\rho V^2$, so the capsule sees</p>
+<div class="eq" id="e7.2"><div class="m" tabindex="0">$$\pt-p_{\text{hole}}=\tfrac12\rho V^2-C_p\,\tfrac12\rho V^2=\tfrac12\rho V^2\,(1-C_p)$$</div><span class="no">(7.2)</span></div>
+<p>and because speed goes as the root of pressure,</p>
+<div class="eq key" id="e7.3"><div class="m" tabindex="0">$$V_{\text{shown}}=V\sqrt{1-C_p}\;\approx\;V\left(1-\tfrac12C_p\right)$$</div><span class="no">(7.3)</span></div>
+<p>A $C_p$ of only 0.05 makes a true 60 kt read 58.5.</p>
+<h3 id="stops">Here derivation stops</h3>
+<p>The value of $C_p$ at a real port depends on the whole aeroplane, the wash from the propeller, even the shape of a rivet head. Nothing in the lesson can produce it. Makers measure it in flight and print a table in the handbook, which turns <b>indicated</b> airspeed into <b>calibrated</b> airspeed.</p>
+<div class="tbl"><table class="fulln"><caption>The Tiger’s table, in part (handbook figure 5-1)</caption><thead><tr><th>Dial shows</th><th class="n">Calibrated speed</th><th class="n">With static air from the cabin</th></tr></thead><tbody>
+<tr><td>50 kt</td><td class="n">50 kt</td><td class="n">46 kt</td></tr><tr><td>100 kt</td><td class="n">101 kt</td><td class="n">96 kt</td></tr><tr><td>150 kt</td><td class="n">151 kt</td><td class="n">145 kt</td></tr></tbody></table></div>
+<p>The last column applies when the optional alternate source is open and the instrument takes its static air from inside the cabin. The dial then reads 4 to 5 kt above calibrated speed.</p>
+
+<h2 id="ledger">What each assumption costs</h2>
+<div class="tbl big"><table><thead><tr><th>Assumption</th><th>When it fails</th><th>What is done about it</th></tr></thead><tbody>
+<tr><th>1. Steady flow</th><td>Gusts and turbulence</td><td>The needle lags and wobbles. Average it by eye</td></tr>
+<tr><th>2. No friction</th><td>Thick, slow flow round a tiny tube, below a Reynolds number of about 1,000 (<a href="https://ntrs.nasa.gov/api/citations/19660020457/downloads/19660020457.pdf">NASA CR-76025</a>)</td><td>Nothing, for a normal probe. A 5 mm tube at 50 kt is near 8,800</td></tr>
+<tr><th>3. No weight</th><td>Not costed in the lesson</td><td>The cube hardly changes height, so it is left out</td></tr>
+<tr><th>4. Constant density</th><td>Error in pressure grows as $M^2/4$</td><td>Compressible formula (5.4)</td></tr>
+<tr><th>5. Sea-level air</th><td>At any height above it</td><td>True airspeed correction (6.2)</td></tr>
+<tr><th>6. Side hole feels only static pressure</th><td>Everywhere, slightly</td><td>Calibration table measured in flight</td></tr>
+<tr><th>7. Tube faces the flow</th><td>High angles of attack, sideslip</td><td>Shape of the probe. Plain tubes stay within 1% of impact pressure up to between 11° and 28° of tilt, depending on the nose (<a href="https://ntrs.nasa.gov/api/citations/19930092297/downloads/19930092297.pdf">NACA Report 1303</a>)</td></tr>
+</tbody></table></div>
+<p class="small">The numbering is this page’s. The lesson’s draft lists the other six in its table and names the third, no weight, only in section 1.</p>
+<nav class="pn" aria-label="Previous and next"><a href="derivation.html"><small>Previous</small>From F = ma to an instrument</a><a class="nx" href="calculations.html"><small>Next</small>The calculations</a></nav></main>
+<nav class="toc" id="toc" aria-label="Lesson contents"><div class="stick"><h2>Measuring speed with a hole</h2><ol><li><a href="index.html">The puzzle</a></li><li><a href="derivation.html">From F = ma to an instrument</a></li><li><a href="assumptions.html" aria-current=page>Three assumptions fall</a><ol><li><a href="#density">5. Constant density</a></li><li><a href="#sealevel">6. Sea-level air</a></li><li><a href="#port">7. A side hole that feels nothing</a></li><li><a href="#ledger">What each assumption costs</a></li></ol></li><li><a href="calculations.html">The calculations</a></li><li><a href="failures.html">Break it</a></li><li><a href="validation.html">Against a flight recorder</a></li><li><a href="simulation.html">Try it yourself</a></li><li><a href="sources.html">Claims, sources and limits</a></li></ol></div></nav>
+</div>
+<footer class="foot"><div class="in">
+<p><b>This is an explanation of engineering, not flight training.</b> It cannot stand in for an instructor, an aeroplane’s own handbook or the current regulations. Do not use any number here to fly, maintain or build a real aeroplane. The project has no connection with the maker of the Tiger.</p>
+<p>Working draft. No video of this lesson has been made.</p>
+<p class="ways"><a href="../index.html">Back to the portfolio</a> <a href="../project.html#graph/overview">Knowledge Graph technical page</a></p>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],
+  macros:{"\\pt":"\\htmlClass{t}{p_t}","\\ps":"\\htmlClass{s}{p_s}"},trust:c=>c.command==="\\htmlClass",strict:false});
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

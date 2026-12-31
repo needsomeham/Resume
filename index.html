@@ -1,15 +1,283 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portfolio</title>
-<link rel="stylesheet" href="shared/scandi.css">
-<link rel="stylesheet" href="assets/site.css">
+<title>Jacob Needham</title>
+<meta name="description" content="Mechanical engineer, data analyst and founder. Software and research built with AI agents, under principles that keep them focused and honest.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="nav.css">
 </head>
-<body data-page="home">
-<main class="wrap"><div class="bento" id="bento"></div></main>
-<script src="shared/content.js"></script>
-<script src="assets/site.js"></script>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="band wrap">
+  <h1>Jacob Needham</h1>
+  <p class="headline">Mechanical engineer, data analyst and founder</p>
+  <nav class="sitenav" aria-label="Main">
+    <a href="#principles">Principles</a>
+    <details><summary>Projects</summary><ul>
+      <li class="over"><a href="#work">Projects at a glance</a></li>
+      <li><a href="project.html#lme/overview" data-id="lme">Lost Mountain Engraving</a></li>
+      <li><a href="project.html#iterum/overview" data-id="iterum">Iterum Capital</a></li>
+      <li><a href="project.html#research/overview" data-id="research">Trading Research</a></li>
+      <li><a href="project.html#graph/overview" data-id="graph">Knowledge Graph</a></li>
+      <li><a href="project.html#homes/overview" data-id="homes">Home Pricing Engine</a></li>
+      <li><a href="flight/index.html" data-id="flight">Flight lesson</a></li>
+      <li><a href="cfd/index.html" data-id="cfd">CFD worked example</a></li>
+      <li class="all"><a href="#technical">All technical pages</a></li>
+    </ul></details>
+    <a href="#loop">Results</a>
+    <a href="#recent">Recent</a>
+    <a class="resume" href="#contact">Request resume</a>
+  </nav>
+</header>
+<main id="main">
+  <div class="intro wrap">
+  <section class="opening" aria-label="Introduction">
+    <div>
+      <p class="say">Software and research built with AI agents, directed by one engineer and held to principles that keep the agents focused and honest.</p>
+      <p class="lede">Three pieces of work put those principles to the test: a company built with no other engineer, a trading idea carried from a classroom to a working system, and research where agents have to learn a technical subject and get it right.</p>
+      <p class="actions"><a class="btn solid" href="#principles">Read the principles</a> <a class="btn" href="#technical">Technical pages</a> <a class="btn" href="https://lostmountainengraving.com">Try the live product</a></p>
+    </div>
+    <img class="me" src="img/jacob.jpg" width="346" height="432" alt="Portrait of Jacob Needham, smiling, in a blue T-shirt">
+  </section>
+  <section aria-labelledby="questions">
+  <h2 class="cap" id="questions">Three questions</h2>
+  <ul class="facts">
+    <li><span class="q">Can AI build a whole business with one engineer?</span><span class="a"><b>Yes.</b> The shop has been open to customers since October 2026.</span><span class="links"><a href="#lme">Lost Mountain Engraving</a> <a href="project.html#lme/overview">Technical page</a></span></li>
+    <li><span class="q">How far can one person carry a research idea?</span><span class="a"><b>All the way to a verdict.</b> Four years, from a class problem to a tested trading system.</span><span class="links"><a href="#iterum">Iterum Capital</a> <a href="project.html#iterum/overview">Technical page</a></span></li>
+    <li><span class="q">Can agents research a technical subject and apply it correctly?</span><span class="a"><b>In progress.</b> One result matches a real flight recorder. Another is checked only by a second code.</span><span class="links"><a href="#graph">Knowledge Graph</a> <a href="project.html#graph/overview">Technical page</a></span></li>
+  </ul>
+  </section>
+  </div>
+
+  <section class="sec wrap" id="principles">
+    <header class="sechead"><h2><span class="num">1</span>Principles</h2>
+    <p class="lead">Agents work fast. They also forget, drift from the goal and report success too easily. Five principles, set before the agents start, keep the work pointed at the goal and the results believable.</p></header>
+    <ul>
+    <li class="principle"><h3>Lay the foundation before the first line of code</h3><div><p>Three artifacts exist before any agent writes code: a rules file, a code map, and a state file recording what each agent is working on. An agent forgets between sessions. The files do not, so no work is done twice.</p><ul class="dots"><li><b>Lost Mountain Engraving.</b> Two teammates do not write code. Both ship tested changes to the live site through the same agents, because these files tell every agent how the project works.</li></ul></div></li>
+    <li class="principle"><h3>Show every agent the whole project</h3><div><p>An agent starting a task sees the entire project in outline, and the detail grows as it gets closer to the problem. It knows what a change will touch before it makes the change.</p><ul class="dots"><li><b>Lost Mountain Engraving.</b> The storefront, the 3D studio, the laser pipeline and the operator CRM share one codebase. The outline is how three people keep it consistent with the principles it started from.</li></ul></div></li>
+    <li class="principle"><h3>Agents build it, ordinary code runs it</h3><div><p>Each part is designed so that an agent can understand it and service it. Once built, it runs as tested code with no AI required to keep it going. A number or an order is settled by code that can be rerun.</p><ul class="dots"><li><b>Knowledge Graph.</b> Nearly 3,000 scripts recompute the formulas and worked numbers in the notes. A figure is checked by running code, never by asking a model whether it looks right.</li></ul></div></li>
+    <li class="principle"><h3>Guide rails keep agents focused and honest</h3><div><p>A rule that lives only in a prompt gets forgotten, so scripts enforce the rules. In code, no change lands until it passes builds, type checks, unit tests and an authorization check. In research, the agent that writes a note never checks it.</p><ul class="dots"><li><b>Knowledge Graph.</b> The checker itself was tested with 12 planted errors. It caught <b>9&nbsp;of&nbsp;12</b>. Anything a person could act on now gets a second, independent check.</li><li><b>CFD worked example.</b> A second agent with its own code found a flow error that every check by the first agent had passed. <a href="cfd/index.html">CFD example</a></li></ul></div></li>
+    <li class="principle"><h3>Learn, survey reality, correct</h3><div><p>A result is a belief to update. Each test starts with a stated expectation and compares it with something outside the project (an exact solution, a real measurement, data the model has not seen). What comes back sets the next step. A miss is reported as plainly as a hit.</p><ul class="dots"><li><b>Every project.</b> The <a href="#loop">Results table</a> shows seven times this loop ran, and what changed each time.</li></ul></div></li>
+    </ul>
+  </section>
+
+  <section class="sec wrap" id="work">
+    <header class="sechead"><h2><span class="num">2</span>Projects</h2>
+    <p class="lead">Three projects, each built to answer one question and to test the principles outside a demo.</p></header>
+  <article class="work" id="lme">
+    <header class="pband"><svg class="corner" viewBox="584 0 232 176" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><polygon points="612,0 816,0 816,176 706,176" fill="#cf8272"/><polygon points="584,0 600,0 694,176 678,176" fill="#cf8272" opacity=".45"/></svg><p class="kicker">Project 1 of 3</p><h3>Lost Mountain Engraving</h3><p>Is AI good enough to build a business from scratch, with no other engineer to lean on?</p><p class="go"><a class="btn" href="project.html#lme/overview">Technical page</a> <a class="btn line" href="https://lostmountainengraving.com">Try the live product</a></p></header>
+    <div class="row"><h4>Status</h4><div><p><b>Live.</b> Owner and founder, and the only engineer on a team of three. Relaunched in 2026.</p></div></div>
+    <div class="row"><h4>The project</h4><div><p>Lost Mountain Engraving sells laser-engraved custom water bottles. The 2026 relaunch tested how much of a real company agents could build: the storefront, a 3D design studio, the pipeline from artwork to laser, the operator CRM and the deployment.</p></div></div>
+    <div class="row"><h4>The team</h4><div><p>Two teammates lead design and idea generation. Both ship tested changes through the same agents.</p></div></div>
+    <div class="row stack"><h4>What was built</h4><div class="full">
+      <svg class="sysmap" viewBox="0 0 906 386" aria-hidden="true">
+        <text x="0" y="12" class="tl">HOW AN ORDER REACHES THE LASER</text>
+        <rect x="0.75" y="28.75" width="154.5" height="134.5" class="bx"/>
+        <rect x="0" y="28" width="156" height="4" class="top"/>
+        <text x="12" y="55" class="tt">Storefront and</text>
+        <text x="12" y="73" class="tt">3D studio</text>
+        <text x="12" y="96" class="tb">The customer designs</text>
+        <text x="12" y="114.5" class="tb">on a 3D bottle in</text>
+        <text x="12" y="133" class="tb">the browser.</text>
+        <rect x="188.25" y="28.75" width="154.5" height="134.5" class="bx"/>
+        <rect x="187.5" y="28" width="156" height="4" class="top"/>
+        <text x="199.5" y="55" class="tt">Orders and</text>
+        <text x="199.5" y="73" class="tt">payment</text>
+        <text x="199.5" y="96" class="tb">The order, the design</text>
+        <text x="199.5" y="114.5" class="tb">and the payment</text>
+        <text x="199.5" y="133" class="tb">are recorded.</text>
+        <rect x="375.75" y="28.75" width="154.5" height="134.5" class="bx"/>
+        <rect x="375" y="28" width="156" height="4" class="top"/>
+        <text x="387" y="55" class="tt">Operator CRM</text>
+        <text x="387" y="78" class="tb">The operator opens</text>
+        <text x="387" y="96.5" class="tb">the next job.</text>
+        <rect x="563.25" y="28.75" width="154.5" height="134.5" class="bx"/>
+        <rect x="562.5" y="28" width="156" height="4" class="top"/>
+        <text x="574.5" y="55" class="tt">Artwork-to-laser</text>
+        <text x="574.5" y="73" class="tt">pipeline</text>
+        <text x="574.5" y="96" class="tb">Fits the design to</text>
+        <text x="574.5" y="114.5" class="tb">the bottle and writes</text>
+        <text x="574.5" y="133" class="tb">the job file.</text>
+        <rect x="750.75" y="28.75" width="154.5" height="134.5" class="bx"/>
+        <rect x="750" y="28" width="156" height="4" class="top"/>
+        <text x="762" y="55" class="tt">Laser</text>
+        <text x="762" y="78" class="tb">The operator loads</text>
+        <text x="762" y="96.5" class="tb">the file and starts</text>
+        <text x="762" y="115" class="tb">the run.</text>
+        <path d="M160 96H182.5M175.5 91l7 5l-7 5" class="ln"/>
+        <path d="M347.5 96H370M363 91l7 5l-7 5" class="ln"/>
+        <path d="M535 96H557.5M550.5 91l7 5l-7 5" class="ln"/>
+        <path d="M722.5 96H745M738 91l7 5l-7 5" class="ln"/>
+        <path d="M640.5 164V190H78V169" class="ret"/><path d="M73 175l5 -7l5 7" class="reth"/>
+        <text x="359.25" y="209" class="tb" text-anchor="middle">The same engine draws the preview the customer sees</text>
+        <text x="0" y="252" class="tl">HOW A CODE CHANGE REACHES THE SITE</text>
+        <rect x="0.75" y="268.75" width="154.5" height="116.5" class="bx"/>
+        <rect x="0" y="268" width="156" height="4" class="top"/>
+        <text x="12" y="295" class="tt">Code change</text>
+        <text x="12" y="318" class="tb">Written by agents,</text>
+        <text x="12" y="336.5" class="tb">directed by any of</text>
+        <text x="12" y="355" class="tb">the three people.</text>
+        <rect x="188.25" y="268.75" width="529.5" height="116.5" class="bx"/><rect x="187.5" y="268" width="531" height="4" class="top"/>
+        <text x="199.5" y="295" class="tt">Four gates, enforced by scripts</text>
+        <rect x="199.5" y="310" width="90" height="32" class="gate"/>
+        <text x="244.5" y="331" class="tg" text-anchor="middle">Builds</text>
+        <rect x="297.5" y="310" width="112" height="32" class="gate"/>
+        <text x="353.5" y="331" class="tg" text-anchor="middle">Type checks</text>
+        <rect x="417.5" y="310" width="108" height="32" class="gate"/>
+        <text x="471.5" y="331" class="tg" text-anchor="middle">Unit tests</text>
+        <rect x="533.5" y="310" width="173" height="32" class="gate"/>
+        <text x="620" y="331" class="tg" text-anchor="middle">Authorization check</text>
+        <text x="199.5" y="367" class="tb">A change that fails any gate does not land.</text>
+        <rect x="750.75" y="268.75" width="154.5" height="116.5" class="bx"/>
+        <rect x="750" y="268" width="156" height="4" class="top"/>
+        <text x="762" y="295" class="tt">Live site</text>
+        <text x="762" y="318" class="tb">Runs in Docker,</text>
+        <text x="762" y="336.5" class="tb">behind Cloudflare.</text>
+        <path d="M160 327H182.5M175.5 322l7 5l-7 5" class="ln"/>
+        <path d="M722.5 327H745M738 322l7 5l-7 5" class="ln"/>
+      </svg>
+      <div class="flowlist">
+        <h5>How an order reaches the laser</h5>
+        <ol>
+          <li><b>Storefront and 3D studio.</b> The customer designs on a 3D bottle in the browser.</li>
+          <li><b>Orders and payment.</b> The order, the design and the payment are recorded.</li>
+          <li><b>Operator CRM.</b> The operator opens the next job.</li>
+          <li><b>Artwork-to-laser pipeline.</b> Software fits the design around the bottle and writes the job file. The same engine draws the customer's preview.</li>
+          <li><b>Laser.</b> The operator loads the file and starts the run.</li>
+        </ol>
+        <h5>How a code change reaches the site</h5>
+        <ol>
+          <li><b>Code change.</b> Written by agents, directed by any of the three people on the team.</li>
+          <li><b>Four gates.</b> Builds, type checks, unit tests and an authorization check on every API route. A change that fails any gate does not land.</li>
+          <li><b>Live site.</b> Runs in Docker, behind Cloudflare.</li>
+        </ol>
+      </div>
+    </div></div>
+    <div class="row shows"><h4>What this shows</h4><div><p><b>The answer is yes, and the reason is the framework more than the model.</b> The rules, the code map and the state file came first. Every change must pass builds, type checks, unit tests and an authorization check before it reaches the site.</p></div></div>
+    <div class="meta"><div><h4 class="cap">Stack</h4><p>Built with TypeScript, Next.js, React, three.js, Supabase Postgres with row-level security, Clerk, Stripe, Shippo, AWS Rekognition, Docker Compose, Cloudflare via Terraform, and Python.</p></div></div>
+  </article>
+  <article class="work" id="iterum">
+    <header class="pband"><svg class="corner" viewBox="584 0 232 176" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><polygon points="612,0 816,0 816,176 706,176" fill="#cf8272"/><polygon points="584,0 600,0 694,176 678,176" fill="#cf8272" opacity=".45"/></svg><p class="kicker">Project 2 of 3</p><h3>Iterum Capital</h3><p>How far can one person carry an idea from a classroom?</p><p class="go"><a class="btn" href="project.html#iterum/overview">Technical page</a></p></header>
+    <div class="row"><h4>Status</h4><div><p><b>Shelved, with a verdict.</b> Founder, 2022 to 2026.</p></div></div>
+    <div class="row"><h4>The work</h4><div><p>A class problem about currency arbitrage became four years of work. Most of it does not show in a repository: cleaning more than 23 million ticks of market data, tracing the mathematical limit on the search through the literature, refining assumptions, and finding the people the idea needed.</p></div></div>
+    <div class="row"><h4>The pitch and the system</h4><div><p>That work led to two engineers, a partner from institutional currency trading and a pitch to Graham Capital. In June 2026 the full trading system was built with agents: two machines, with the one that searches for trades unable to reach the broker, and 345 tests.</p></div></div>
+    <div class="row"><h4>Timeline</h4><div class="full"><ol class="road">
+    <li><b>A problem from a class.</b> <span>A cycle of currencies that returns more than it started with.</span></li>
+    <li><b>Research.</b> <span>How large the search is and how long it takes.</span></li>
+    <li><b>Data.</b> <span>Historical ticks pulled, cleaned and backtested.</span></li>
+    <li><b>Literature.</b> <span>The mathematical limit on computing the paths.</span></li>
+    <li><b>Engineers.</b> <span>Two electrical engineers join for security and speed.</span></li>
+    <li><b>Connections.</b> <span>Years spent finding a partner from institutional currency trading.</span></li>
+    <li><b>The pitch.</b> <span>The strategy is proposed to Graham Capital.</span></li>
+    <li><b>Alone again.</b> <span>The partner leaves.</span></li>
+    <li><b>With agents.</b> <span>The complete system is built and tested in June 2026.</span></li>
+    <li><b>Shelved.</b> <span>The broker's rule ends it.</span></li>
+  </ol></div></div>
+    <div class="row shows"><h4>The verdict</h4><div><p><b>The project ended with a clear answer.</b> Live profit was never demonstrated. The broker requires institutional status for this kind of trading, so the strategy needs an institutional partner.</p></div></div>
+  </article>
+  <article class="work" id="graph">
+    <header class="pband"><svg class="corner" viewBox="584 0 232 176" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><polygon points="612,0 816,0 816,176 706,176" fill="#cf8272"/><polygon points="584,0 600,0 694,176 678,176" fill="#cf8272" opacity=".45"/></svg><p class="kicker">Project 3 of 3</p><h3>Knowledge Graph</h3><p>Can agents research a technical subject and apply what they learn correctly?</p><p class="go"><a class="btn" href="project.html#graph/overview">Technical page</a> <a class="btn line" href="project.html#graph/papers">Papers</a> <a class="btn line" href="flight/index.html">Flight lesson</a> <a class="btn line" href="cfd/index.html">CFD example</a></p></header>
+    <div class="row"><h4>Status</h4><div><p><b>In progress.</b> Independent research, 2026.</p></div></div>
+    <div class="row"><h4>The method</h4><div><p>This question sits behind the other projects. Agents read the sources and write notes. Other agents check each note, and scripts recompute each number. Then the notes are put to use on a technical problem, and the result is checked from outside: against a measurement, an exact solution or a second code.</p></div></div>
+    <div class="row"><h4>The graph so far</h4><div><p>The graph holds over 3,000 verified notes across math, physics, engineering and computing. Its first real user is a video course on flight, where a wrong number matters.</p></div></div>
+    <div class="row"><h4>Worked example</h4><div class="full"><p>One agent invented a cooling problem, a second solved it with the graph and its own flow solver, and a third checked it with a different code. The recommended design meets all five limits in a two-dimensional model, by only 0.12 K at the worst corner. The third agent's code found a flow error of up to 1.5% that every check by the second agent had passed.</p>
+      <figure class="flow"><img src="cfd/img/fields_E-speed.png" width="1394" height="323" alt="Flow speed around five square bars in a channel, with a wavy wake behind each bar"><figcaption>The fictional client's preferred design, rejected because its wakes shake the plate. A solver that assumes steady flow would have missed this. Axes in mm, height stretched about 9 times.</figcaption></figure>
+      <p><a class="btn" href="cfd/index.html">Read the CFD example</a></p></div></div>
+    <div class="meta quad"><div><h4 class="cap">The graph</h4><p>Over 3,000 notes, each traced to a source, with nearly 3,000 scripts that recompute the formulas. 82 notes on light aircraft were added in five days for the course.</p><p class="links"><a href="project.html#graph/overview">Technical page</a> <a href="project.html#graph/papers">Papers</a></p></div>
+    <div><h4 class="cap">Applied: a cooling problem</h4><p>A fictional client, five designs and five limits. It took 5 h 37 min from request to report. Nothing was built, no engineer has reviewed it, and a bench test is still required.</p><p class="links"><a href="cfd/index.html">CFD example</a> <a href="cfd/papers/cold-plate-engineering-report.pdf">Engineering report</a> <a href="cfd/papers/cold-plate-method-review.pdf">Method paper</a></p></div>
+    <div><h4 class="cap">Applied: flight from first principles</h4><p>A course that derives each part of an aeroplane from a law the viewer already accepts. The first lesson is a working draft with a simulation to try. The course's flow solver matches an exact solution within 0.1%. No video is published yet.</p><p class="links"><a href="flight/index.html">Flight lesson</a></p></div>
+    <div><h4 class="cap">Applied: market research</h4><p>Can the behavior of markets be derived from the traders in them? Three patterns appeared in simulation. Five tests on real data failed fully or partly, and the report says so.</p><p class="links"><a href="project.html#research/overview">Technical page</a> <a href="project.html#research/papers">Papers</a></p></div></div>
+  </article>
+    <p class="aside" id="homes"><b>An early test: Home Pricing Engine.</b> Before the larger projects, agents were given the goal a data scientist would get: a home valuation that states how wrong it might be. Median error is 8.45% on later sales the model had not seen. <span class="links"><a href="project.html#homes/overview">Technical page</a> <a href="project.html#homes/papers">Papers</a></span></p>
+  </section>
+
+  <section class="sec wrap" id="loop">
+    <header class="sechead"><h2><span class="num">3</span>Results</h2>
+    <p class="lead">The fifth principle in practice, across the projects above. Sometimes the check confirmed the work, and sometimes it ended it.</p></header>
+    <table class="loop">
+    <thead><tr><th scope="col">Project</th><th scope="col">Expected</th><th scope="col">Observed</th><th scope="col">Changed</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Flight course</th>
+        <td><span class="step">Expected</span>A formula derived from F = ma would predict what a blocked airspeed tube reads in a climb.</td>
+        <td class="real"><span class="step">Observed</span>It agrees with the flight recorder of a 1974 accident <b>within 1 to 2.5%</b>.</td>
+        <td><span class="step">Changed</span>Nothing. The formula stays in the lesson with its assumptions stated.</td></tr>
+      <tr><th scope="row">Knowledge Graph</th>
+        <td><span class="step">Expected</span>The graph would make agents answer technical questions more accurately.</td>
+        <td class="real"><span class="step">Observed</span>Agents scored <b>85 of 86 with it and 81 without</b>.</td>
+        <td><span class="step">Changed</span>Its purpose. The graph makes every claim traceable to a source, so it is now built for that.</td></tr>
+      <tr><th scope="row">Knowledge Graph</th>
+        <td><span class="step">Expected</span>A shortened checklist that passed one check was complete.</td>
+        <td class="real"><span class="step">Observed</span><b>60 of 76</b> had lost a step, a condition or an exception.</td>
+        <td><span class="step">Changed</span>Every check now compares the short list with its full source, item by item.</td></tr>
+      <tr><th scope="row">CFD example</th>
+        <td><span class="step">Expected</span>The solver's own checks (exact solutions, balances, finer grids) would catch a wrong result.</td>
+        <td class="real"><span class="step">Observed</span>All of them passed runs whose coolant flow was <b>up to 1.5% wrong</b>. A second code found it.</td>
+        <td><span class="step">Changed</span>The runs were repeated. The solver now compares delivered flow with specified flow in every run. Stopping on a mismatch is proposed, not yet built.</td></tr>
+      <tr><th scope="row">CFD example</th>
+        <td><span class="step">Expected</span>Two codes agreed on design C, so C was the working choice.</td>
+        <td class="real"><span class="step">Observed</span>C amplifies small disturbances <b>35 to 55 times</b>. The checking agent had named the risk in writing, and it went unanswered for two hours.</td>
+        <td><span class="step">Changed</span>The recommendation moved to design D. A rule that every caveat gets an answer is proposed.</td></tr>
+      <tr><th scope="row">Market research</th>
+        <td><span class="step">Expected</span>Patterns in real markets could be derived from individual traders, then traded.</td>
+        <td class="real"><span class="step">Observed</span>Three patterns appeared in simulation. <b>Five tests on real data failed</b> fully or partly.</td>
+        <td><span class="step">Changed</span>Nothing went live. The report states the failures as plainly as the successes.</td></tr>
+      <tr><th scope="row">Iterum Capital</th>
+        <td><span class="step">Expected</span>Filled paper trades meant the trading design worked.</td>
+        <td class="real"><span class="step">Observed</span>The paper account does not enforce a broker rule that the real account does.</td>
+        <td><span class="step">Changed</span>The system was shelved. The strategy needs an institutional partner.</td></tr>
+    </tbody>
+  </table>
+  </section>
+
+  <section class="sec wrap" id="technical">
+    <header class="sechead"><h2><span class="num">4</span>Technical pages</h2>
+    <p class="lead">The detail behind the results: every technical page, by project, with the number of papers.</p></header>
+    <div class="index">
+    <div class="row"><h3>Lost Mountain Engraving</h3><ul class="tabsof"><li><a href="project.html#lme/overview">Overview</a></li> <li><a href="project.html#lme/architecture">Architecture</a></li> <li><a href="project.html#lme/mechanics">Mechanics</a></li> <li><a href="project.html#lme/code">Code</a></li></ul></div>
+    <div class="row"><h3>Iterum Capital</h3><ul class="tabsof"><li><a href="project.html#iterum/overview">Overview</a></li> <li><a href="project.html#iterum/architecture">Architecture</a></li> <li><a href="project.html#iterum/mechanics">Mechanics</a></li> <li><a href="project.html#iterum/code">Code</a></li></ul></div>
+    <div class="row"><h3>Trading Research</h3><ul class="tabsof"><li><a href="project.html#research/overview">Overview</a></li> <li><a href="project.html#research/research-path">Research Path</a></li> <li><a href="project.html#research/architecture">Architecture</a></li> <li><a href="project.html#research/mechanics">Mechanics</a></li> <li><a href="project.html#research/code">Code</a></li> <li><a href="project.html#research/papers">Papers (6)</a></li> <li><a href="project.html#research/limitations">Limitations</a></li></ul></div>
+    <div class="row"><h3>Knowledge Graph</h3><ul class="tabsof"><li><a href="project.html#graph/overview">Overview</a></li> <li><a href="project.html#graph/architecture">Architecture</a></li> <li><a href="project.html#graph/mechanics">Mechanics</a></li> <li><a href="project.html#graph/code">Code</a></li> <li><a href="project.html#graph/papers">Papers (1)</a></li> <li><a href="project.html#graph/limitations">Limitations</a></li></ul></div>
+    <div class="row"><h3>Home Pricing Engine</h3><ul class="tabsof"><li><a href="project.html#homes/overview">Overview</a></li> <li><a href="project.html#homes/architecture">Architecture</a></li> <li><a href="project.html#homes/mechanics">Mechanics</a></li> <li><a href="project.html#homes/code">Code</a></li> <li><a href="project.html#homes/papers">Papers (1)</a></li> <li><a href="project.html#homes/limitations">Limitations</a></li></ul></div>
+    <div class="row"><h3>Flight lesson</h3><ul class="tabsof"><li><a href="flight/index.html">The puzzle</a></li> <li><a href="flight/derivation.html">From F = ma to an instrument</a></li> <li><a href="flight/assumptions.html">Three assumptions fall</a></li> <li><a href="flight/calculations.html">The calculations</a></li> <li><a href="flight/failures.html">Break it</a></li> <li><a href="flight/validation.html">Against a flight recorder</a></li> <li><a href="flight/simulation.html">Try it yourself</a></li> <li><a href="flight/sources.html">Claims, sources and limits</a></li></ul></div>
+    <div class="row"><h3>CFD worked example</h3><ul class="tabsof"><li><a href="cfd/index.html">Brief</a></li> <li><a href="cfd/papers/cold-plate-engineering-report.pdf">Engineering report</a></li> <li><a href="cfd/papers/cold-plate-method-review.pdf">Method paper</a></li></ul></div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="recent">
+    <header class="sechead"><h2><span class="num">5</span>Recent work</h2>
+    <p class="lead">A dated log, newest first, updated as the work moves.</p></header>
+    <ul>
+    <li class="entry"><b>CFD worked example</b><time datetime="2026-12-30">2026-12-30</time><span>A fictional cooling problem solved by one agent and checked by another with its own code. The checker found a flow error, 128 runs were redone or added, and ten pass-or-fail results changed. Report and method paper written.</span></li>
+    <li class="entry"><b>Knowledge Graph</b><time datetime="2026-12-30">2026-12-30</time><span>29 more light-aircraft notes verified. Item-by-item comparison of short checklists with their sources is now part of every check.</span></li>
+    <li class="entry"><b>Flight course</b><time datetime="2026-12-27">2026-12-27</time><span>The blocked-tube formula was checked against a real flight recorder. The airflow solver was built and tested against an exact solution.</span></li>
+    <li class="entry"><b>Flight course</b><time datetime="2026-12-26">2026-12-26</time><span>Course outlined from first flight to instrument instructor. First lesson drafted: how an aeroplane measures its speed.</span></li>
+    <li class="entry"><b>Lost Mountain</b><time datetime="2026-10-27">2026-10-27</time><span>Opened to customers.</span></li>
+    </ul>
+  </section>
+
+  <section class="sec wrap" id="contact">
+    <header class="sechead"><h2><span class="num">6</span>Next</h2>
+    <p class="lead">The belief behind this work, where it goes from here, and how to request the resume.</p></header>
+    <div class="closing">
+      <div class="row"><h3>What I believe</h3><p>The frontiers of thinking are found in the gaps between fields. AI lets one person cross those gaps much faster than before. Deciding which connections matter, and what counts as evidence, is still the person's job.</p></div>
+      <div class="row"><h3>What I want to work on next</h3><p>Language models learn the world from text written about it. I want to help give them physical models they can build, train and query, such as physics-informed neural networks.</p></div>
+      <div class="row shows"><h3>Request resume</h3><div><p><b>The resume is sent by email.</b> Leave an address and it will arrive, usually within a day.</p><form class="reqform" id="reqform">
+        <label>Your email<input type="email" name="email" required autocomplete="email" placeholder="you@company.com"></label>
+        <label>Name, company or role (optional)<input type="text" name="message" maxlength="200"></label>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn solid" type="submit">Send request</button>
+        <p class="formnote" role="status">The address is used only to reply.</p>
+      </form></div></div>
+    </div>
+  </section>
+</main>
+<footer class="foot wrap"><span>Jacob Needham</span><p class="more"><a href="https://github.com/needsomeham/">GitHub</a> <a href="https://github.com/needsomeham/School_Projects">School projects</a> <a href="https://github.com/needsomeham/BalloonGame">Balloon Game</a></p></footer>
+<script src="nav.js"></script>
+<script src="request.js"></script>
 </body>
 </html>

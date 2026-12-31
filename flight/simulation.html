@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try it yourself | Measuring speed with a hole</title>
+<meta name="description" content="An interactive airspeed indicator with holes to block.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&amp;family=Source+Code+Pro&amp;family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;family=STIX+Two+Text:ital,wght@0,400;1,400&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="flight.css">
+<link rel="stylesheet" href="../nav.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<div class="sitebar"><a class="name" href="../index.html">Jacob Needham</a>
+  <nav class="sitenav" aria-label="Main">
+    <a href="../index.html#principles">Principles</a>
+    <details><summary>Projects</summary><ul>
+      <li class="over"><a href="../index.html#work">Projects at a glance</a></li>
+      <li><a href="../project.html#lme/overview" data-id="lme">Lost Mountain Engraving</a></li>
+      <li><a href="../project.html#iterum/overview" data-id="iterum">Iterum Capital</a></li>
+      <li><a href="../project.html#research/overview" data-id="research">Trading Research</a></li>
+      <li><a href="../project.html#graph/overview" data-id="graph">Knowledge Graph</a></li>
+      <li><a href="../project.html#homes/overview" data-id="homes">Home Pricing Engine</a></li>
+      <li><a href="../flight/index.html" data-id="flight" aria-current="true">Flight lesson</a></li>
+      <li><a href="../cfd/index.html" data-id="cfd">CFD worked example</a></li>
+      <li class="all"><a href="../index.html#technical">All technical pages</a></li>
+    </ul></details>
+    <a href="../index.html#loop">Results</a>
+    <a href="../index.html#recent">Recent</a>
+    <a class="resume" href="../index.html#contact">Request resume</a>
+  </nav></div>
+<nav class="where" aria-label="Where you are"><a class="back" href="../index.html">Back to the portfolio</a><a href="../project.html#graph/overview">Knowledge Graph technical page</a><a class="tocjump" href="#toc">Lesson contents</a></nav>
+<header class="head"><div class="in"><h1>Try it yourself</h1></div></header>
+<div class="frame">
+<main id="main">
+<p class="lead">This is the lesson’s own simulation. Choose a fault, then change the height. It is worth much more if you say what the needle will do before you move anything.</p>
+
+<h2 id="predict">Predict first</h2>
+<ol>
+<li>Leave everything clear and move the height slider. Should the needle move? The blue mark is the aeroplane’s real calibrated speed.</li>
+<li>Set 100 kt and 3,000 ft. Press “Tube and drain”. Nothing happens. Say which way the needle will go in a climb, then climb to 3,500 ft.</li>
+<li>Stay there and move the speed slider. Equation (8.5) has no present speed in it. What should the needle do?</li>
+<li>Return to 3,000 ft and 100 kt and press “Static port”. Climb again. Watch the two pressures in the table as well as the needle.</li>
+</ol>
+<div class="wide"><iframe id="sim" src="pitot-simulation.html" title="Simulation: break the airspeed indicator"></iframe></div>
+<p style="margin-top:1em"><a href="pitot-simulation.html">Open the simulation on its own page</a></p>
+<p class="small">Standard air, and ports with no position error. Each fault is set at the speed and height showing when you press its button.</p>
+
+<h2 id="exercises">Three questions from the lesson</h2>
+<details><summary>Block the tube and drain at 3,000 ft and 100 kt. Which way does the needle go in a descent?</summary><p>Down. The case fills with denser air while the capsule stays as it was. By 2,500 ft the case holds 58 Pa more than the capsule and the needle rests at zero, though the aeroplane is still flying at 100 kt.</p></details>
+<details><summary>How far must you climb from there for the needle to pass 160 kt?</summary><p>About 780 ft. Solving (8.5) for a reading of 160 kt gives a height of 3,779 ft. The slider moves in steps of 50 ft, so you will see it pass at 3,800.</p></details>
+<details><summary>Is a blocked static port more or less misleading when you are slow?</summary><p>More. The change in outside pressure is the same, but the signal it is set against is smaller: 585 Pa at 60 kt, where it was 1,630 at 100. Running the calculation with <code>SPEED = 60 * KT</code> gives these readings.</p>
+<div class="tbl"><table class="fulln"><caption>Static port blocked at 3,000 ft</caption><thead><tr><th>Height change</th><th class="n">−500 ft</th><th class="n">−250 ft</th><th class="n">0</th><th class="n">+250 ft</th><th class="n">+500 ft</th></tr></thead><tbody>
+<tr><td>Flying 60 kt</td><td class="n">118</td><td class="n">94</td><td class="n">60</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td>Flying 100 kt</td><td class="n">142</td><td class="n">123</td><td class="n">100</td><td class="n">70</td><td class="n">0</td></tr></tbody></table></div>
+<p>At 60 kt a climb of 250 ft is enough to take the dial to zero.</p></details>
+<p class="small">The questions are the lesson’s. The draft gives no answers. These were worked for this page with the course’s code.</p>
+
+<h2 id="tied">What ties it to the calculations</h2>
+<p>The simulation is written in JavaScript and the calculations in Python, so they could drift apart. A test prevents that. It takes the physics out of the simulation page, runs it, and compares each reading with the Python at three speeds, five heights and four states of the holes. That is 60 cases, and each must agree to within a millionth of a metre per second.</p>
+<p>The test covers the numbers. Nothing tests the drawing of the dial.</p>
+<nav class="pn" aria-label="Previous and next"><a href="validation.html"><small>Previous</small>Against a flight recorder</a><a class="nx" href="sources.html"><small>Next</small>Claims, sources and limits</a></nav></main>
+<nav class="toc" id="toc" aria-label="Lesson contents"><div class="stick"><h2>Measuring speed with a hole</h2><ol><li><a href="index.html">The puzzle</a></li><li><a href="derivation.html">From F = ma to an instrument</a></li><li><a href="assumptions.html">Three assumptions fall</a></li><li><a href="calculations.html">The calculations</a></li><li><a href="failures.html">Break it</a></li><li><a href="validation.html">Against a flight recorder</a></li><li><a href="simulation.html" aria-current=page>Try it yourself</a><ol><li><a href="#predict">Predict first</a></li><li><a href="#exercises">Three questions from the lesson</a></li><li><a href="#tied">What ties it to the calculations</a></li></ol></li><li><a href="sources.html">Claims, sources and limits</a></li></ol></div></nav>
+</div>
+<footer class="foot"><div class="in">
+<p><b>This is an explanation of engineering, not flight training.</b> It cannot stand in for an instructor, an aeroplane’s own handbook or the current regulations. Do not use any number here to fly, maintain or build a real aeroplane. The project has no connection with the maker of the Tiger.</p>
+<p>Working draft. No video of this lesson has been made.</p>
+<p class="ways"><a href="../index.html">Back to the portfolio</a> <a href="../project.html#graph/overview">Knowledge Graph technical page</a></p>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],
+  macros:{"\\pt":"\\htmlClass{t}{p_t}","\\ps":"\\htmlClass{s}{p_s}"},trust:c=>c.command==="\\htmlClass",strict:false});
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

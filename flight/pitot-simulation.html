@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Break the airspeed indicator</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&amp;family=Source+Sans+3:wght@400;600&amp;display=swap">
+<style>
+:root{--ink:#ffffff;--panel:#ffffff;--rule:#cdd0d4;--axis:#6d707c;--paper:#2f3140;--muted:#5f626e;--subject:#3b4159;--context:#2f6690;--warning:#b23a2c;--result:#3b4159}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.5 "Source Sans 3","Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 16px 48px}
+h1{font-family:Montserrat,"Segoe UI",sans-serif;font-weight:600;color:var(--subject);font-size:1.4rem;line-height:1.2;margin:0 0 6px;text-wrap:balance}
+p{margin:0 0 14px;color:var(--muted);max-width:66ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:20px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+svg{width:100%;max-width:400px;display:block;margin:0 auto}
+label{display:flex;justify-content:space-between;margin-top:14px}
+output,.n{font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:28px;accent-color:var(--context)}
+fieldset{border:0;padding:0;margin:18px 0 0}
+legend{padding:0 0 6px}
+.faults{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font:inherit;color:var(--paper);background:var(--panel);border:1px solid var(--axis);padding:9px 10px;cursor:pointer}
+button[aria-pressed=true]{background:var(--warning);border-color:var(--warning);color:var(--ink);font-weight:600}
+button[data-f=""][aria-pressed=true]{background:var(--result);border-color:var(--result)}
+:focus-visible{outline:2px solid var(--subject);outline-offset:2px}
+table{width:100%;border-collapse:collapse;margin-top:18px}
+td{padding:6px 0;border-top:1px solid var(--rule)}
+td:last-child{text-align:right;white-space:nowrap}
+#say{color:var(--paper);min-height:4.5em;margin-top:16px}
+a{color:var(--context)}
+</style>
+</head>
+<body>
+<main>
+<p id="back" hidden><a href="simulation.html">Back to the lesson</a></p>
+<h1>Break the airspeed indicator</h1>
+<p>Block a hole, then change height. Predict the needle before you move the slider. Your real calibrated airspeed is always the blue mark.</p>
+<div class="grid">
+<div>
+<svg viewBox="0 0 400 400" role="img" aria-labelledby="dialname"><title id="dialname">Airspeed dial</title><g id="dial"></g></svg>
+</div>
+<div>
+<label for="v">Real calibrated airspeed <output id="vo"></output></label>
+<input id="v" type="range" min="40" max="160" step="1" value="100">
+<label for="h">Height <output id="ho"></output></label>
+<input id="h" type="range" min="0" max="8000" step="50" value="3000">
+<fieldset><legend>What is blocked?</legend>
+<div class="faults">
+<button data-f="">Nothing</button><button data-f="pitot">Tube, drain open</button>
+<button data-f="pitot+drain">Tube and drain</button><button data-f="static">Static port</button>
+</div></fieldset>
+<table>
+<tr><td>Pressure in the capsule</td><td class="n" id="pt"></td></tr>
+<tr><td>Pressure in the case</td><td class="n" id="ps"></td></tr>
+<tr><td>Difference: all the dial can see</td><td class="n" id="dp"></td></tr>
+<tr><td>The dial shows</td><td class="n" id="show"></td></tr>
+</table>
+<p id="say" aria-live="polite"></p>
+</div>
+</div>
+<p>Standard air, and ports with no position error. The working is in <a href="derivation.html" target="_top">the derivation</a>. This shows how an instrument works. It isn't flight training, and it isn't data for any real aeroplane.</p>
+</main>
+<script>if(top===self)document.getElementById("back").hidden=false</script>
+<script id="physics">
+// Same laws as aero/atmosphere.py and aero/airdata.py; tests/test_lessons.py compares the two.
+const P0=101325,T0=288.15,LAPSE=0.0065,R=287.05287,G=9.80665,A0=Math.sqrt(1.4*R*T0),KT=1852/3600,FT=0.3048;
+const pressure=h=>P0*Math.pow(1-LAPSE*h/T0,G/(R*LAPSE));
+const impact=v=>P0*(Math.pow(1+0.2*(v/A0)**2,3.5)-1);
+const dialSpeed=q=>q<=0?0:A0*Math.sqrt(5*(Math.pow(q/P0+1,2/7)-1));
+function sense(v,h,fault,v0,h0){
+  let total=pressure(h)+impact(v),still=pressure(h);
+  if(fault==="pitot")total=still;
+  if(fault==="pitot+drain")total=pressure(h0)+impact(v0);
+  if(fault==="static")still=pressure(h0);
+  return{total,still,shown:dialSpeed(total-still)};
+}
+</script>
+<script>
+const $=id=>document.getElementById(id),MAX=200,angle=kt=>-150+300*Math.min(kt,MAX)/MAX;
+const at=(r,kt)=>{const a=(angle(kt)-90)*Math.PI/180;return[200+r*Math.cos(a),200+r*Math.sin(a)]};
+const line=(r1,r2,kt,c,w)=>{const[a,b]=at(r1,kt),[x,y]=at(r2,kt);return`<line x1="${a}" y1="${b}" x2="${x}" y2="${y}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`};
+let face='<circle cx="200" cy="200" r="188" fill="#3b4159" stroke="#6d707c" stroke-width="2"/>';
+for(let k=0;k<=MAX;k+=10){face+=line(k%20?164:156,174,k,"#ffffff",k%20?1.5:3);
+  if(k%20===0){const[x,y]=at(132,k);face+=`<text x="${x}" y="${y+7}" fill="#ffffff" font-size="20" text-anchor="middle">${k}</text>`}}
+face+='<text x="200" y="270" fill="#dcdee6" font-size="16" text-anchor="middle">knots</text><g id="real"></g><g id="needle"></g>';
+$("dial").innerHTML=face;
+let fault="",v0=100*KT,h0=3000*FT;
+const pa=x=>Math.round(x).toLocaleString("en-US")+" Pa";
+function draw(){
+  const v=+$("v").value*KT,h=+$("h").value*FT,s=sense(v,h,fault,v0,h0),real=v/KT,shown=s.shown/KT,wrong=Math.abs(shown-real)>=1;
+  $("vo").textContent=real.toFixed(0)+" kt";$("ho").textContent=(+$("h").value).toLocaleString("en-US")+" ft";
+  $("real").innerHTML=line(176,187,real,"#8fc1e6",7);
+  $("needle").innerHTML=line(0,150,shown,wrong?"#e8907e":"#ffffff",6)+'<circle cx="200" cy="200" r="11" fill="#ffffff"/>';
+  $("pt").textContent=pa(s.total)+(fault==="pitot+drain"?", trapped":"");$("ps").textContent=pa(s.still)+(fault==="static"?", trapped":"");
+  $("dp").textContent=pa(s.total-s.still);$("show").textContent=shown>MAX?"off the scale":shown.toFixed(0)+" kt";
+  document.querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===fault));
+  const up=h-h0,moved=Math.abs(up)>1;
+  $("say").textContent=!fault?"Both holes are clear. The needle sits on your real airspeed at every height.":
+    fault==="pitot"?"The tube has drained to outside pressure. No difference, no reading, whatever you do.":
+    fault==="pitot+drain"?(moved?`Your speed no longer matters: try the airspeed slider. The needle now follows height alone, so ${up>0?"climbing made it rise":"descending made it fall"}.`:"Nothing looks wrong yet. The old pressure is trapped. Now change height."):
+    (moved?`The case still holds the pressure from ${Math.round(h0/FT).toLocaleString("en-US")} ft, so the dial reads ${up>0?"low because you are higher":"high because you are lower"}.`:"Nothing looks wrong yet. The case is sealed at this height. Now change height.");
+}
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{fault=b.dataset.f;v0=+$("v").value*KT;h0=+$("h").value*FT;draw()});
+$("v").oninput=$("h").oninput=draw;draw();
+</script>
+</body>
+</html>
